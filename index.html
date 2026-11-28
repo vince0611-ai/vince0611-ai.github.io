@@ -1405,10 +1405,6 @@
 
           <div class="hero-actions">
             <a class="btn btn-emerald" href="#projects">Explore Projects</a>
-            <button id="hero-audio-btn" class="btn btn-glass btn-audio" type="button" aria-pressed="false">
-              <span class="audio-dot" aria-hidden="true"></span>
-              <span id="hero-audio-label">Play Theme</span>
-            </button>
             <a
               class="btn btn-glass"
               href="https://github.com/vince0611-ai"
@@ -1675,53 +1671,7 @@
     </div>
   </footer>
 
-  <!-- HTML5 Background Soundtrack — plays automatically, loops forever -->
-  <audio id="bg-audio" src="assets/theme.webm" loop preload="auto" autoplay muted></audio>
-
-  <aside id="audio-hud" class="audio-hud" aria-label="Background soundtrack player">
-    <div class="hud-row">
-      <button
-        id="hud-play-btn"
-        class="hud-icon-btn hud-play-btn"
-        type="button"
-        aria-label="Play or pause background soundtrack"
-        aria-pressed="false"
-      >
-        <svg class="icon-play" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <polygon points="6,4 20,12 6,20"></polygon>
-        </svg>
-        <svg class="icon-pause" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <rect x="6" y="4" width="4" height="16"></rect>
-          <rect x="14" y="4" width="4" height="16"></rect>
-        </svg>
-      </button>
-
-      <div class="hud-track">
-        <div class="hud-track-top">
-          <span class="eq-bars" aria-hidden="true">
-            <span></span><span></span><span></span><span></span>
-          </span>
-          <span id="hud-status" class="hud-status">Click anywhere to play</span>
-        </div>
-        <div class="hud-title" title="Avengers: Doomsday Theme | Epic Version — EpicTrailerMusicUK">
-          Avengers: Doomsday Theme
-        </div>
-      </div>
-
-      <div class="hud-controls">
-        <input
-          id="hud-volume"
-          class="hud-volume"
-          type="range"
-          min="0"
-          max="100"
-          value="45"
-          aria-label="Soundtrack volume"
-          title="Volume"
-        />
-      </div>
-    </div>
-  </aside>
+  <audio id="bg-audio" src="assets/theme.webm" loop preload="auto"></audio>
 
   <script>
     (function () {
@@ -1858,98 +1808,17 @@
 
       // HTML5 Background Soundtrack — theme.webm
       var bgAudio = document.getElementById('bg-audio');
-      var audioHud = document.getElementById('audio-hud');
-      var hudPlayBtn = document.getElementById('hud-play-btn');
-      var hudStatus = document.getElementById('hud-status');
-      var hudVolume = document.getElementById('hud-volume');
-      var heroAudioBtn = document.getElementById('hero-audio-btn');
-      var heroAudioLabel = document.getElementById('hero-audio-label');
 
       if (!bgAudio) return;
 
-      // Restore saved volume
-      var initialVolume = 45;
-      try {
-        var savedVol = parseInt(localStorage.getItem('bgm_volume') || '', 10);
-        if (!isNaN(savedVol) && savedVol >= 0 && savedVol <= 100) {
-          initialVolume = savedVol;
-        }
-      } catch (e) {}
-      bgAudio.volume = initialVolume / 100;
-      if (hudVolume) hudVolume.value = String(initialVolume);
-
-      var setPlayingUI = function (playing, statusText) {
-        if (audioHud) audioHud.classList.toggle('is-playing', playing);
-        if (hudPlayBtn) hudPlayBtn.setAttribute('aria-pressed', String(playing));
-        if (heroAudioBtn) {
-          heroAudioBtn.classList.toggle('is-playing', playing);
-          heroAudioBtn.setAttribute('aria-pressed', String(playing));
-        }
-        if (heroAudioLabel) heroAudioLabel.textContent = playing ? 'Pause Theme' : 'Play Theme';
-        if (hudStatus && statusText) hudStatus.textContent = statusText;
-      };
-
-      bgAudio.addEventListener('play', function () { setPlayingUI(true, 'Now Playing'); });
-      bgAudio.addEventListener('pause', function () { setPlayingUI(false, 'Paused'); });
-      bgAudio.addEventListener('waiting', function () { if (hudStatus) hudStatus.textContent = 'Buffering...'; });
-      bgAudio.addEventListener('error', function () { setPlayingUI(false, 'Audio unavailable'); });
-
-      var userPaused = false;
-
-      var playAudio = function () {
+      bgAudio.volume = 0.45;
+      var startAudio = function () {
         bgAudio.muted = false;
-        bgAudio.play().catch(function () {
-          // Browser blocked; wait for first gesture
-          setPlayingUI(false, 'Click anywhere to play');
-        });
+        bgAudio.play().catch(function () {});
       };
 
-      var pauseAudio = function () {
-        userPaused = true;
-        bgAudio.pause();
-      };
-
-      var toggleAudio = function () {
-        userPaused = false;
-        if (bgAudio.paused) {
-          playAudio();
-        } else {
-          pauseAudio();
-        }
-      };
-
-      if (hudPlayBtn) hudPlayBtn.addEventListener('click', function () { userPaused = false; toggleAudio(); });
-      if (heroAudioBtn) heroAudioBtn.addEventListener('click', function () { userPaused = false; toggleAudio(); });
-
-      if (hudVolume) {
-        hudVolume.addEventListener('input', function () {
-          var v = parseInt(hudVolume.value, 10);
-          bgAudio.volume = v / 100;
-          bgAudio.muted = false;
-          try { localStorage.setItem('bgm_volume', String(v)); } catch (e) {}
-        });
-      }
-
-      // Browsers generally require autoplay to start muted. Unmute on the first
-      // user gesture; the player buttons also let visitors start audio directly.
-      bgAudio.muted = true;
-      bgAudio.play().then(function () {
-        setPlayingUI(true, 'Playing muted — interact to unmute');
-        var onGesture = function (e) {
-          if (userPaused) { document.removeEventListener('click', onGesture); document.removeEventListener('keydown', onGesture); return; }
-          var target = e && e.target;
-          if (hudPlayBtn && target && hudPlayBtn.contains(target)) return;
-          if (heroAudioBtn && target && heroAudioBtn.contains(target)) return;
-          document.removeEventListener('click', onGesture);
-          document.removeEventListener('keydown', onGesture);
-          bgAudio.muted = false;
-          setPlayingUI(true, 'Now Playing');
-        };
-        document.addEventListener('click', onGesture);
-        document.addEventListener('keydown', onGesture);
-      }).catch(function () {
-        setPlayingUI(false, 'Click Play to start');
-      });
+      document.addEventListener('pointerdown', startAudio, { once: true, capture: true });
+      document.addEventListener('keydown', startAudio, { once: true, capture: true });
 
       // ── Doom Magic Contact Form ──
       (function () {
