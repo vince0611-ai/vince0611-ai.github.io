@@ -1,69 +1,77 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="doomsday">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vincent (@vince0611-ai) — Personal Homepage</title>
+  <title>VINCENT — Personal Homepage</title>
   <meta
     name="description"
     content="Personal homepage and developer portfolio of Vincent (@vince0611-ai)."
   />
+  <meta name="theme-color" content="#030a06" />
   <link
     rel="icon"
     type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23111827'/%3E%3Cpath d='M19 20l13 26 13-26h-6.5L32 34.5 25.5 20H19z' fill='%23ffffff'/%3E%3C/svg%3E"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23030a06' stroke='%234ade80' stroke-width='3'/%3E%3Cpath d='M18 18l14 28 14-28h-7.2L32 33.4 25.2 18H18z' fill='%23e2e8f0'/%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,800&family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet"
   />
   <script>
     (function () {
       try {
-        var saved = localStorage.getItem('theme');
-        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-        if (saved === 'dark' || (!saved && prefersDark)) {
-          document.documentElement.setAttribute('data-theme', 'dark');
+        var saved = localStorage.getItem('theme_v2');
+        if (saved === 'frost') {
+          document.documentElement.setAttribute('data-theme', 'frost');
         }
       } catch (e) {}
     })();
   </script>
   <style>
     :root {
-      --bg: #fafafa;
-      --bg-elevated: #ffffff;
-      --bg-subtle: #f4f4f5;
-      --bg-header: rgba(250, 250, 250, 0.82);
-      --text: #18181b;
-      --text-muted: #52525b;
-      --text-soft: #71717a;
-      --border: #e4e4e7;
-      --border-hover: #d4d4d8;
-      --accent: #2563eb;
-      --accent-soft: rgba(37, 99, 235, 0.1);
-      --accent-text: #1d4ed8;
-      --success: #16a34a;
-      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
-      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.06);
+      --bg: #030906;
+      --bg-surface: rgba(8, 20, 14, 0.76);
+      --bg-surface-solid: #08140e;
+      --bg-subtle: rgba(14, 34, 23, 0.65);
+      --bg-header: rgba(3, 9, 6, 0.78);
+      --text: #f1f5f9;
+      --text-muted: #a7b8ae;
+      --text-soft: #6e8577;
+      --border: rgba(74, 222, 128, 0.18);
+      --border-hover: rgba(74, 222, 128, 0.48);
+      --accent: #4ade80;
+      --accent-strong: #22c55e;
+      --accent-soft: rgba(34, 197, 94, 0.13);
+      --accent-glow: rgba(34, 197, 94, 0.42);
+      --studio-red: #dc2626;
+      --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.45);
       --radius: 14px;
       --radius-sm: 10px;
-      --max-w: 960px;
-      --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --max-w: 1040px;
+      --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-display: "Barlow Condensed", "Impact", "Arial Narrow", sans-serif;
+      --font-tech: "Chakra Petch", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
 
-    html[data-theme="dark"] {
-      --bg: #09090b;
-      --bg-elevated: #111114;
-      --bg-subtle: #18181b;
-      --bg-header: rgba(9, 9, 11, 0.82);
-      --text: #f4f4f5;
-      --text-muted: #a1a1aa;
-      --text-soft: #71717a;
-      --border: #27272a;
-      --border-hover: #3f3f46;
-      --accent: #60a5fa;
-      --accent-soft: rgba(96, 165, 250, 0.14);
-      --accent-text: #93c5fd;
-      --success: #4ade80;
-      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
-      --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.35);
+    html[data-theme="frost"] {
+      --bg: #f3f7f4;
+      --bg-surface: rgba(255, 255, 255, 0.9);
+      --bg-surface-solid: #ffffff;
+      --bg-subtle: #e7efe9;
+      --bg-header: rgba(243, 247, 244, 0.85);
+      --text: #0f1b14;
+      --text-muted: #3c5244;
+      --text-soft: #617869;
+      --border: rgba(22, 101, 52, 0.18);
+      --border-hover: rgba(22, 163, 74, 0.45);
+      --accent: #15803d;
+      --accent-strong: #16a34a;
+      --accent-soft: rgba(22, 163, 74, 0.1);
+      --accent-glow: rgba(22, 163, 74, 0.28);
+      --shadow-card: 0 10px 28px rgba(15, 27, 20, 0.08);
     }
 
     *, *::before, *::after {
@@ -75,9 +83,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
+      html { scroll-behavior: auto; }
       *, *::before, *::after {
         transition: none !important;
         animation: none !important;
@@ -91,7 +97,7 @@
       color: var(--text);
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
     }
 
     a {
@@ -115,12 +121,14 @@
 
     /* Header */
     .site-header {
-      position: sticky;
+      position: fixed;
       top: 0;
-      z-index: 20;
+      left: 0;
+      right: 0;
+      z-index: 30;
       background-color: var(--bg-header);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
 
@@ -136,29 +144,33 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      font-weight: 600;
+      font-family: var(--font-tech);
+      font-weight: 700;
       font-size: 0.95rem;
-      letter-spacing: -0.01em;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
     }
 
     .brand-mark {
-      width: 28px;
-      height: 28px;
+      width: 30px;
+      height: 30px;
       border-radius: 8px;
-      background: var(--text);
-      color: var(--bg);
+      border: 1px solid var(--border-hover);
+      background: linear-gradient(145deg, rgba(34, 197, 94, 0.22), rgba(3, 9, 6, 0.95));
+      color: #e2e8f0;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      font-weight: 700;
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 800;
+      box-shadow: 0 0 14px rgba(34, 197, 94, 0.25);
     }
 
     .nav-group {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
     }
 
     .nav-links {
@@ -170,14 +182,18 @@
     .nav-links a {
       padding: 6px 12px;
       border-radius: 8px;
-      font-size: 0.9rem;
+      font-family: var(--font-tech);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
       color: var(--text-muted);
-      transition: color 0.15s ease, background-color 0.15s ease;
+      transition: color 0.16s ease, background-color 0.16s ease;
     }
 
     .nav-links a:hover {
-      color: var(--text);
-      background-color: var(--bg-subtle);
+      color: var(--accent);
+      background-color: var(--accent-soft);
     }
 
     .theme-toggle {
@@ -186,122 +202,330 @@
       justify-content: center;
       width: 36px;
       height: 36px;
-      margin-left: 6px;
       border-radius: 9px;
       border: 1px solid var(--border);
-      background-color: var(--bg-elevated);
+      background-color: var(--bg-surface);
       color: var(--text-muted);
       cursor: pointer;
-      transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+      transition: color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
     }
 
     .theme-toggle:hover {
-      color: var(--text);
+      color: var(--accent);
       border-color: var(--border-hover);
-      background-color: var(--bg-subtle);
+      box-shadow: 0 0 14px var(--accent-soft);
     }
 
     .icon-sun { display: none; }
     .icon-moon { display: block; }
-    html[data-theme="dark"] .icon-sun { display: block; }
-    html[data-theme="dark"] .icon-moon { display: none; }
+    html[data-theme="frost"] .icon-sun { display: block; }
+    html[data-theme="frost"] .icon-moon { display: none; }
 
-    /* Hero */
+    /* Hero / Doomsday Intro */
     .hero {
-      padding: 76px 0 56px;
-      border-bottom: 1px solid var(--border);
+      position: relative;
+      min-height: 100svh;
+      min-height: 640px;
+      display: flex;
+      align-items: center;
+      padding: 104px 0 76px;
+      background-color: #020805;
+      color: #f8fafc;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(74, 222, 128, 0.25);
     }
 
-    .status-pill {
+    .hero-backdrop {
+      position: absolute;
+      inset: -24px;
+      background-image:
+        radial-gradient(circle at 72% 40%, rgba(34, 197, 94, 0.24) 0%, rgba(3, 12, 7, 0) 52%),
+        url("assets/hero-bg.jpg");
+      background-size: cover;
+      background-position: 72% center;
+      background-repeat: no-repeat;
+      transform: translate3d(var(--px, 0px), var(--py, 0px), 0) scale(1.04);
+      transition: transform 0.25s ease-out;
+      will-change: transform;
+      z-index: 0;
+    }
+
+    .hero-lattice {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      opacity: 0.14;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='240' viewBox='0 0 120 240'%3E%3Cg fill='none' stroke='%234ade80' stroke-width='1.2'%3E%3Cpath d='M20 0v240M60 0v240M100 0v240'/%3E%3Cpath d='M20 60l40-40 40 40-40 40zM20 180l40-40 40 40-40 40z'/%3E%3Cpath d='M0 120h120' stroke-opacity='0.45'/%3E%3C/g%3E%3C/svg%3E");
+      mask-image: linear-gradient(90deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.18) 55%, rgba(0,0,0,0) 85%);
+      -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.18) 55%, rgba(0,0,0,0) 85%);
+    }
+
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background:
+        linear-gradient(90deg, rgba(2, 8, 5, 0.92) 0%, rgba(2, 8, 5, 0.72) 44%, rgba(2, 8, 5, 0.18) 78%, rgba(2, 8, 5, 0.36) 100%),
+        linear-gradient(180deg, rgba(2, 8, 5, 0.55) 0%, rgba(2, 8, 5, 0) 24%, rgba(2, 8, 5, 0.08) 70%, rgba(3, 9, 6, 0.96) 100%);
+    }
+
+    #embers-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 4;
+      max-width: 680px;
+    }
+
+    /* Poster Studio Lockup */
+    .studio-lockup {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background-color: var(--bg-elevated);
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      margin-bottom: 22px;
-      box-shadow: var(--shadow-sm);
+      margin-bottom: 14px;
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.55);
+      animation: fadeRise 0.7s ease-out both;
     }
 
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background-color: var(--success);
-      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.18);
+    .studio-red {
+      padding: 4px 10px;
+      background-color: var(--studio-red);
+      color: #ffffff;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: 0.06em;
+      line-height: 1;
+      text-transform: uppercase;
     }
 
-    .hero h1 {
-      margin: 0 0 16px;
-      font-size: clamp(2.1rem, 5vw, 3.1rem);
-      line-height: 1.15;
-      letter-spacing: -0.03em;
+    .studio-outline {
+      padding: 3px 10px;
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      border-left: none;
+      background-color: rgba(2, 8, 5, 0.72);
+      color: #f8fafc;
+      font-family: var(--font-display);
       font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.12em;
+      line-height: 1;
+      text-transform: uppercase;
     }
 
-    .hero-subtitle {
+    /* Giant Metallic Title Lockup */
+    .hero-title-lockup {
+      margin-bottom: 24px;
+      animation: fadeRise 0.85s ease-out 0.08s both;
+    }
+
+    .hero-crest-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .crest-emblem {
+      width: clamp(46px, 7vw, 72px);
+      height: clamp(46px, 7vw, 72px);
+      flex-shrink: 0;
+      filter: drop-shadow(0 0 18px rgba(74, 222, 128, 0.55));
+    }
+
+    .hero-title {
+      position: relative;
+      margin: 0;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 800;
+      font-size: clamp(3.6rem, 11vw, 7.2rem);
+      line-height: 0.88;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: transparent;
+      user-select: text;
+    }
+
+    .hero-title::before {
+      content: attr(data-text);
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      color: #0b1610;
+      -webkit-text-stroke: 3px rgba(74, 222, 128, 0.75);
+      text-shadow:
+        0 6px 24px rgba(0, 0, 0, 0.95),
+        0 0 28px rgba(34, 197, 94, 0.6),
+        0 0 60px rgba(34, 197, 94, 0.28);
+      pointer-events: none;
+    }
+
+    .hero-title-fill {
+      position: relative;
+      z-index: 1;
+      display: inline-block;
+      background: linear-gradient(
+        180deg,
+        #ffffff 0%,
+        #dbe4ec 22%,
+        #5e6e78 47%,
+        #94a3b8 53%,
+        #f1f5f9 76%,
+        #475569 100%
+      );
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(255, 255, 255, 0.25);
+    }
+
+    .hero-sub-lockup {
+      margin-top: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding-left: 4px;
+    }
+
+    .hero-doomsday {
+      font-family: var(--font-tech);
+      font-weight: 700;
+      font-size: clamp(1.1rem, 3.2vw, 1.85rem);
+      letter-spacing: 0.42em;
+      text-transform: uppercase;
+      color: #86efac;
+      text-shadow:
+        0 0 12px rgba(74, 222, 128, 0.75),
+        0 0 28px rgba(34, 197, 94, 0.45);
+      border-top: 1px solid rgba(74, 222, 128, 0.45);
+      border-bottom: 1px solid rgba(74, 222, 128, 0.25);
+      padding: 5px 0 5px 4px;
+    }
+
+    .hero-tagline {
       margin: 0 0 28px;
-      max-width: 620px;
-      font-size: 1.125rem;
-      color: var(--text-muted);
-      line-height: 1.6;
+      max-width: 540px;
+      font-size: 1.06rem;
+      color: #cbd5d0;
+      line-height: 1.65;
+      animation: fadeRise 0.95s ease-out 0.16s both;
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
+      animation: fadeRise 1.05s ease-out 0.22s both;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 10px 18px;
+      gap: 9px;
+      padding: 11px 20px;
       border-radius: var(--radius-sm);
-      font-size: 0.92rem;
-      font-weight: 500;
+      font-family: var(--font-tech);
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
       border: 1px solid transparent;
-      transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
     }
 
     .btn:hover {
-      transform: translateY(-1px);
+      transform: translateY(-2px);
     }
 
-    .btn-primary {
-      background-color: var(--text);
-      color: var(--bg);
+    .btn-emerald {
+      background: linear-gradient(135deg, #22c55e, #15803d);
+      color: #031108;
+      border-color: rgba(134, 239, 172, 0.5);
+      box-shadow: 0 6px 24px rgba(34, 197, 94, 0.32);
     }
 
-    .btn-primary:hover {
-      opacity: 0.92;
-      box-shadow: var(--shadow-sm);
+    .btn-emerald:hover {
+      box-shadow: 0 10px 30px rgba(74, 222, 128, 0.45);
     }
 
-    .btn-secondary {
-      background-color: var(--bg-elevated);
-      color: var(--text);
+    .btn-glass {
+      background-color: rgba(8, 20, 14, 0.72);
+      color: #e2e8f0;
+      border-color: rgba(74, 222, 128, 0.35);
+      backdrop-filter: blur(8px);
+    }
+
+    .btn-glass:hover {
+      border-color: #4ade80;
+      background-color: rgba(16, 40, 27, 0.85);
+    }
+
+    html[data-theme="frost"] .section-btn-secondary {
+      background-color: #ffffff;
+      color: #0f1b14;
       border-color: var(--border);
-      box-shadow: var(--shadow-sm);
     }
 
-    .btn-secondary:hover {
-      border-color: var(--border-hover);
-      background-color: var(--bg-subtle);
+    .scroll-cue {
+      position: absolute;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%);
+      z-index: 4;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-family: var(--font-tech);
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(167, 243, 208, 0.7);
+      animation: floatCue 2.4s ease-in-out infinite;
     }
 
-    /* Sections */
-    section {
-      padding: 56px 0;
+    .scroll-cue:hover {
+      color: #4ade80;
+    }
+
+    @keyframes fadeRise {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes floatCue {
+      0%, 100% { transform: translate(-50%, 0); }
+      50% { transform: translate(-50%, 6px); }
+    }
+
+    /* Main Content Sections */
+    .content-band {
+      position: relative;
+      background:
+        radial-gradient(circle at 12% 15%, var(--accent-soft), transparent 42%),
+        radial-gradient(circle at 88% 72%, var(--accent-soft), transparent 40%);
+    }
+
+    section.panel-section {
+      padding: 68px 0;
       border-bottom: 1px solid var(--border);
     }
 
-    section:last-of-type {
+    section.panel-section:last-of-type {
       border-bottom: none;
     }
 
@@ -310,30 +534,38 @@
       align-items: baseline;
       justify-content: space-between;
       gap: 16px;
-      margin-bottom: 24px;
+      margin-bottom: 26px;
       flex-wrap: wrap;
+    }
+
+    .section-eyebrow {
+      display: block;
+      font-family: var(--font-tech);
+      font-size: 0.75rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
     }
 
     .section-title {
       margin: 0;
-      font-size: 1.35rem;
-      font-weight: 650;
-      letter-spacing: -0.02em;
-    }
-
-    .section-meta {
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      color: var(--text-soft);
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 3.6vw, 2.35rem);
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
     }
 
     .section-link {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 0.88rem;
-      color: var(--accent-text);
-      font-weight: 500;
+      font-family: var(--font-tech);
+      font-size: 0.86rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--accent);
     }
 
     .section-link:hover {
@@ -341,29 +573,60 @@
       text-underline-offset: 4px;
     }
 
-    /* About */
+    /* About / Dossier */
     .about-grid {
       display: grid;
-      grid-template-columns: 1.45fr 1fr;
-      gap: 28px;
-      align-items: start;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .dossier-card {
+      position: relative;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow-card);
+      backdrop-filter: blur(10px);
     }
 
     .about-copy p {
-      margin: 0 0 14px;
+      margin: 0 0 16px;
       color: var(--text-muted);
+      font-size: 1rem;
     }
 
     .about-copy p:last-child {
       margin-bottom: 0;
     }
 
-    .info-card {
-      background-color: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      box-shadow: var(--shadow-sm);
+    .hud-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-tech);
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .status-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--accent-strong);
+      box-shadow: 0 0 10px var(--accent-strong);
     }
 
     .info-list {
@@ -376,60 +639,77 @@
 
     .info-item-label {
       display: block;
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
+      font-family: var(--font-tech);
+      font-size: 0.72rem;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.12em;
       color: var(--text-soft);
       margin-bottom: 3px;
     }
 
     .info-item-value {
-      font-size: 0.92rem;
-      font-weight: 500;
+      font-family: var(--font-tech);
+      font-size: 0.96rem;
+      font-weight: 600;
       color: var(--text);
     }
 
     .tag-list {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 7px;
       margin-top: 6px;
     }
 
     .tag {
-      padding: 3px 9px;
+      padding: 4px 10px;
       border-radius: 6px;
-      background-color: var(--bg-subtle);
+      background-color: var(--accent-soft);
       border: 1px solid var(--border);
-      font-family: var(--font-mono);
+      font-family: var(--font-tech);
       font-size: 0.76rem;
-      color: var(--text-muted);
+      color: var(--text);
     }
 
     /* Projects */
     .projects-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
+      gap: 18px;
     }
 
     .project-card {
+      position: relative;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 20px;
-      background-color: var(--bg-elevated);
+      padding: 22px;
+      background-color: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .project-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), var(--accent-soft), transparent 70%);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      pointer-events: none;
     }
 
     .project-card:hover {
-      transform: translateY(-2px);
+      transform: translateY(-3px);
       border-color: var(--border-hover);
-      box-shadow: var(--shadow-md);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5), 0 0 22px var(--accent-soft);
+    }
+
+    .project-card:hover::before {
+      opacity: 1;
     }
 
     .project-card-muted {
@@ -438,6 +718,7 @@
     }
 
     .project-top {
+      position: relative;
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
@@ -447,36 +728,42 @@
 
     .project-name {
       margin: 0;
-      font-size: 1rem;
-      font-weight: 600;
-      letter-spacing: -0.01em;
+      font-family: var(--font-tech);
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
       word-break: break-word;
     }
 
     .project-badge {
       flex-shrink: 0;
-      padding: 2px 8px;
+      padding: 2px 9px;
       border-radius: 999px;
+      border: 1px solid var(--border);
       background-color: var(--accent-soft);
-      color: var(--accent-text);
-      font-family: var(--font-mono);
+      color: var(--accent);
+      font-family: var(--font-tech);
       font-size: 0.72rem;
-      font-weight: 500;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
     }
 
     .project-desc {
+      position: relative;
       margin: 0 0 18px;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       color: var(--text-muted);
       line-height: 1.55;
     }
 
     .project-footer {
+      position: relative;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      font-family: var(--font-mono);
+      font-family: var(--font-tech);
       font-size: 0.78rem;
       color: var(--text-soft);
     }
@@ -499,25 +786,26 @@
       height: 8px;
       border-radius: 50%;
       background-color: var(--accent);
+      box-shadow: 0 0 8px var(--accent-glow);
     }
 
     .project-arrow {
       color: var(--text-muted);
-      transition: transform 0.15s ease, color 0.15s ease;
+      transition: transform 0.16s ease, color 0.16s ease;
     }
 
     .project-card:hover .project-arrow {
       transform: translate(2px, -2px);
-      color: var(--text);
+      color: var(--accent);
     }
 
     /* Contact */
     .contact-panel {
-      background-color: var(--bg-elevated);
+      background: linear-gradient(135deg, var(--bg-surface), var(--bg-subtle));
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 28px;
-      box-shadow: var(--shadow-sm);
+      padding: 30px;
+      box-shadow: var(--shadow-card);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -526,34 +814,37 @@
     }
 
     .contact-copy {
-      max-width: 480px;
+      max-width: 500px;
     }
 
     .contact-copy h3 {
       margin: 0 0 8px;
-      font-size: 1.15rem;
-      font-weight: 600;
-      letter-spacing: -0.01em;
+      font-family: var(--font-tech);
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
     }
 
     .contact-copy p {
       margin: 0;
-      font-size: 0.94rem;
+      font-size: 0.95rem;
       color: var(--text-muted);
     }
 
     .contact-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 12px;
     }
 
     /* Footer */
     .site-footer {
       padding: 28px 0 40px;
       border-top: 1px solid var(--border);
-      font-size: 0.85rem;
+      font-family: var(--font-tech);
+      font-size: 0.82rem;
       color: var(--text-soft);
+      letter-spacing: 0.04em;
     }
 
     .footer-inner {
@@ -565,36 +856,50 @@
     }
 
     .footer-inner a:hover {
-      color: var(--text);
+      color: var(--accent);
     }
 
-    @media (max-width: 720px) {
+    @media (max-width: 780px) {
       .about-grid,
       .projects-grid {
         grid-template-columns: 1fr;
       }
 
-      .hero {
-        padding: 52px 0 42px;
+      .hero-backdrop {
+        background-position: 78% center;
       }
 
-      section {
-        padding: 42px 0;
+      .hero-scrim {
+        background:
+          linear-gradient(90deg, rgba(2, 8, 5, 0.92) 0%, rgba(2, 8, 5, 0.72) 60%, rgba(2, 8, 5, 0.35) 100%),
+          linear-gradient(180deg, rgba(2, 8, 5, 0.45) 0%, rgba(3, 9, 6, 0.95) 100%);
       }
 
-      .contact-panel {
-        padding: 22px;
+      section.panel-section {
+        padding: 50px 0;
       }
     }
 
-    @media (max-width: 480px) {
+    @media (max-width: 520px) {
       .container {
         padding: 0 18px;
       }
 
+      .crest-emblem {
+        display: none;
+      }
+
+      .hero-doomsday {
+        letter-spacing: 0.28em;
+      }
+
       .nav-links a {
         padding: 6px 8px;
-        font-size: 0.85rem;
+        font-size: 0.78rem;
+      }
+
+      .contact-panel {
+        padding: 22px;
       }
     }
   </style>
@@ -604,7 +909,7 @@
     <div class="container header-inner">
       <a class="brand" href="#top" aria-label="Vincent homepage top">
         <span class="brand-mark" aria-hidden="true">V</span>
-        <span>vince0611-ai</span>
+        <span>VINCENT</span>
       </a>
 
       <div class="nav-group">
@@ -619,7 +924,7 @@
           class="theme-toggle"
           type="button"
           aria-label="Toggle color theme"
-          title="Toggle light or dark mode"
+          title="Switch between Doomsday Dark and Frost Light theme"
         >
           <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
@@ -641,181 +946,244 @@
   </header>
 
   <main id="top">
-    <section class="hero">
-      <div class="container">
-        <div class="status-pill">
-          <span class="status-dot" aria-hidden="true"></span>
-          <span>vince0611-ai.github.io</span>
-        </div>
-        <h1>Hi, I'm Vincent.</h1>
-        <p class="hero-subtitle">
-          Developer and AI builder creating practical software tools, clean web interfaces, and thoughtful technical experiments.
-        </p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#projects">Explore Projects</a>
-          <a
-            class="btn btn-secondary"
-            href="https://github.com/vince0611-ai"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.755-1.335-1.755-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12z"/>
-            </svg>
-            GitHub Profile
-          </a>
-        </div>
-      </div>
-    </section>
+    <section class="hero" aria-label="Intro">
+      <div class="hero-backdrop" id="hero-backdrop" aria-hidden="true"></div>
+      <div class="hero-lattice" aria-hidden="true"></div>
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <canvas id="embers-canvas" aria-hidden="true"></canvas>
 
-    <section id="about">
       <div class="container">
-        <div class="section-head">
-          <h2 class="section-title">About</h2>
-          <span class="section-meta">@vince0611-ai</span>
-        </div>
-
-        <div class="about-grid">
-          <!-- Customize your bio paragraphs below -->
-          <div class="about-copy">
-            <p>
-              Welcome to my corner of the web. I enjoy exploring AI workflows, building developer tools, and turning ideas into fast, focused software.
-            </p>
-            <p>
-              This site serves as a living index for my open-source repositories, side projects, and ongoing experiments hosted on GitHub.
-            </p>
+        <div class="hero-content">
+          <div class="studio-lockup" aria-label="vince0611-ai">
+            <span class="studio-red">VINCE</span>
+            <span class="studio-outline">0611-AI</span>
           </div>
 
-          <aside class="info-card" aria-label="Profile highlights">
-            <ul class="info-list">
-              <li>
-                <span class="info-item-label">Handle</span>
-                <span class="info-item-value">@vince0611-ai</span>
-              </li>
-              <li>
-                <span class="info-item-label">Focus Areas</span>
-                <div class="tag-list">
-                  <span class="tag">AI Engineering</span>
-                  <span class="tag">Web Apps</span>
-                  <span class="tag">Developer Tools</span>
-                  <span class="tag">Automation</span>
-                </div>
-              </li>
-            </ul>
-          </aside>
-        </div>
-      </div>
-    </section>
+          <div class="hero-title-lockup">
+            <div class="hero-crest-row">
+              <svg class="crest-emblem" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="crestSilver" x1="0" y1="0" x2="0" y2="80" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#ffffff" />
+                    <stop offset="48%" stop-color="#94a3b8" />
+                    <stop offset="55%" stop-color="#e2e8f0" />
+                    <stop offset="100%" stop-color="#475569" />
+                  </linearGradient>
+                </defs>
+                <circle cx="40" cy="40" r="34" stroke="#4ade80" stroke-width="2.5" stroke-opacity="0.85" />
+                <circle cx="40" cy="40" r="28" stroke="#4ade80" stroke-width="1" stroke-opacity="0.35" stroke-dasharray="6 4" />
+                <path d="M21 23L40 61L59 23H49L40 43L31 23H21Z" fill="url(#crestSilver)" stroke="#4ade80" stroke-width="1.4" />
+                <path d="M16 42L66 28L58 36L16 42Z" fill="#4ade80" fill-opacity="0.9" />
+              </svg>
 
-    <section id="projects">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h2 class="section-title">Projects</h2>
-          </div>
-          <a
-            class="section-link"
-            href="https://github.com/vince0611-ai?tab=repositories"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            All repositories on GitHub &rarr;
-          </a>
-        </div>
-
-        <div id="projects-grid" class="projects-grid">
-          <a
-            class="project-card"
-            href="https://github.com/vince0611-ai/vince0611-ai.github.io"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <div>
-              <div class="project-top">
-                <h3 class="project-name">vince0611-ai.github.io</h3>
-                <span class="project-badge">Featured</span>
-              </div>
-              <p class="project-desc">
-                Personal homepage and developer portfolio hosted on GitHub Pages, built with semantic HTML, responsive CSS, and live repository sync.
-              </p>
+              <h1 class="hero-title" data-text="VINCENT">
+                <span class="hero-title-fill">VINCENT</span>
+              </h1>
             </div>
-            <div class="project-footer">
-              <div class="project-meta-left">
-                <span class="lang-pill">
-                  <span class="lang-dot" aria-hidden="true"></span>
-                  <span>HTML / CSS / JS</span>
-                </span>
-              </div>
-              <span class="project-arrow" aria-hidden="true">&#8599;</span>
-            </div>
-          </a>
 
-          <a
-            class="project-card project-card-muted"
-            href="https://github.com/vince0611-ai?tab=repositories"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <div>
-              <div class="project-top">
-                <h3 class="project-name">More Projects on GitHub</h3>
-                <span class="project-badge">Live Sync</span>
-              </div>
-              <p class="project-desc">
-                New public repositories published under @vince0611-ai appear here automatically, or you can browse all repositories directly on GitHub.
-              </p>
+            <div class="hero-sub-lockup">
+              <span class="hero-doomsday">DOOMSDAY</span>
             </div>
-            <div class="project-footer">
-              <div class="project-meta-left">
-                <span>github.com/vince0611-ai</span>
-              </div>
-              <span class="project-arrow" aria-hidden="true">&#8599;</span>
-            </div>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact">
-      <div class="container">
-        <div class="section-head">
-          <h2 class="section-title">Contact &amp; Links</h2>
-          <span class="section-meta">Connect</span>
-        </div>
-
-        <div class="contact-panel">
-          <div class="contact-copy">
-            <h3>Let's connect</h3>
-            <p>
-              Find my latest code, experiments, and updates on GitHub. Always happy to connect around software and AI projects.
-            </p>
           </div>
 
-          <!-- Add extra links (e.g., mailto:, LinkedIn, or X) here whenever ready -->
-          <div class="contact-links">
+          <p class="hero-tagline">
+            Developer &amp; AI Builder crafting practical software tools, modern web interfaces, and bold technical experiments.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-emerald" href="#projects">Explore Projects</a>
             <a
-              class="btn btn-primary"
+              class="btn btn-glass"
               href="https://github.com/vince0611-ai"
               target="_blank"
               rel="noopener noreferrer"
             >
-              GitHub
-            </a>
-            <a
-              class="btn btn-secondary"
-              href="https://vince0611-ai.github.io"
-            >
-              Homepage
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.755-1.335-1.755-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12z"/>
+              </svg>
+              GitHub Profile
             </a>
           </div>
         </div>
       </div>
+
+      <a class="scroll-cue" href="#about" aria-label="Scroll to About section">
+        <span>Scroll</span>
+        <span aria-hidden="true">&#8595;</span>
+      </a>
     </section>
+
+    <div class="content-band">
+      <section id="about" class="panel-section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="section-eyebrow">01 // Identity</span>
+              <h2 class="section-title">About</h2>
+            </div>
+            <span class="section-link">@vince0611-ai</span>
+          </div>
+
+          <div class="about-grid">
+            <!-- Customize your bio paragraphs below -->
+            <div class="dossier-card about-copy">
+              <div class="hud-header">
+                <span>Overview</span>
+                <span class="status-live">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  Online
+                </span>
+              </div>
+              <p>
+                Welcome to my corner of the web. I enjoy exploring AI workflows, building developer tools, and turning ambitious concepts into fast, focused software.
+              </p>
+              <p>
+                This site serves as a living index for my open-source repositories, web experiments, and ongoing builds hosted on GitHub.
+              </p>
+            </div>
+
+            <aside class="dossier-card" aria-label="Dossier highlights">
+              <div class="hud-header">
+                <span>Dossier</span>
+                <span>v2.0</span>
+              </div>
+              <ul class="info-list">
+                <li>
+                  <span class="info-item-label">Codename</span>
+                  <span class="info-item-value">Vincent (@vince0611-ai)</span>
+                </li>
+                <li>
+                  <span class="info-item-label">Domain</span>
+                  <span class="info-item-value">vince0611-ai.github.io</span>
+                </li>
+                <li>
+                  <span class="info-item-label">Directives</span>
+                  <div class="tag-list">
+                    <span class="tag">AI Engineering</span>
+                    <span class="tag">Web Apps</span>
+                    <span class="tag">Developer Tools</span>
+                    <span class="tag">Automation</span>
+                  </div>
+                </li>
+              </ul>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects" class="panel-section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="section-eyebrow">02 // Armory</span>
+              <h2 class="section-title">Projects</h2>
+            </div>
+            <a
+              class="section-link"
+              href="https://github.com/vince0611-ai?tab=repositories"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              All repositories on GitHub &rarr;
+            </a>
+          </div>
+
+          <div id="projects-grid" class="projects-grid">
+            <a
+              class="project-card"
+              href="https://github.com/vince0611-ai/vince0611-ai.github.io"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div>
+                <div class="project-top">
+                  <h3 class="project-name">vince0611-ai.github.io</h3>
+                  <span class="project-badge">Featured</span>
+                </div>
+                <p class="project-desc">
+                  Personal homepage and developer portfolio hosted on GitHub Pages, featuring a Doomsday-inspired emerald UI and live repository sync.
+                </p>
+              </div>
+              <div class="project-footer">
+                <div class="project-meta-left">
+                  <span class="lang-pill">
+                    <span class="lang-dot" aria-hidden="true"></span>
+                    <span>HTML / CSS / JS</span>
+                  </span>
+                </div>
+                <span class="project-arrow" aria-hidden="true">&#8599;</span>
+              </div>
+            </a>
+
+            <a
+              class="project-card project-card-muted"
+              href="https://github.com/vince0611-ai?tab=repositories"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div>
+                <div class="project-top">
+                  <h3 class="project-name">More Projects on GitHub</h3>
+                  <span class="project-badge">Live Sync</span>
+                </div>
+                <p class="project-desc">
+                  New public repositories published under @vince0611-ai sync into this grid automatically, or you can inspect every repository directly on GitHub.
+                </p>
+              </div>
+              <div class="project-footer">
+                <div class="project-meta-left">
+                  <span>github.com/vince0611-ai</span>
+                </div>
+                <span class="project-arrow" aria-hidden="true">&#8599;</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="panel-section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="section-eyebrow">03 // Comms</span>
+              <h2 class="section-title">Contact &amp; Links</h2>
+            </div>
+          </div>
+
+          <div class="contact-panel">
+            <div class="contact-copy">
+              <h3>Let's connect</h3>
+              <p>
+                Find my latest repositories, builds, and experiments on GitHub. Always open to collaborating on software and AI projects.
+              </p>
+            </div>
+
+            <!-- Add extra links (e.g., mailto:, LinkedIn, or X) here whenever ready -->
+            <div class="contact-links">
+              <a
+                class="btn btn-emerald"
+                href="https://github.com/vince0611-ai"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GitHub
+              </a>
+              <a
+                class="btn btn-glass section-btn-secondary"
+                href="https://vince0611-ai.github.io"
+              >
+                Homepage
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>&copy; <span id="year">2026</span> Vincent (@vince0611-ai)</span>
+      <span>&copy; <span id="year">2026</span> VINCENT (@vince0611-ai)</span>
       <a href="#top">Back to top &uarr;</a>
     </div>
   </footer>
@@ -827,29 +1195,133 @@
         yearEl.textContent = String(new Date().getFullYear());
       }
 
+      var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Theme toggle (Doomsday Dark default / Frost Light optional)
       var toggleBtn = document.getElementById('theme-toggle');
       if (toggleBtn) {
         var syncThemeLabel = function () {
-          var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-          toggleBtn.setAttribute('aria-pressed', String(isDark));
+          var isFrost = document.documentElement.getAttribute('data-theme') === 'frost';
+          toggleBtn.setAttribute('aria-pressed', String(isFrost));
         };
         syncThemeLabel();
 
         toggleBtn.addEventListener('click', function () {
-          var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-          var next = isDark ? 'light' : 'dark';
-          if (next === 'dark') {
-            document.documentElement.setAttribute('data-theme', 'dark');
-          } else {
-            document.documentElement.removeAttribute('data-theme');
-          }
+          var isFrost = document.documentElement.getAttribute('data-theme') === 'frost';
+          var next = isFrost ? 'doomsday' : 'frost';
+          document.documentElement.setAttribute('data-theme', next);
           try {
-            localStorage.setItem('theme', next);
+            localStorage.setItem('theme_v2', next);
           } catch (e) {}
           syncThemeLabel();
         });
       }
 
+      // Subtle hero parallax & card spotlight tracking
+      var hero = document.querySelector('.hero');
+      var backdrop = document.getElementById('hero-backdrop');
+      if (hero && backdrop && !reducedMotion) {
+        hero.addEventListener('pointermove', function (e) {
+          var rect = hero.getBoundingClientRect();
+          var x = (e.clientX - rect.left) / rect.width - 0.5;
+          var y = (e.clientY - rect.top) / rect.height - 0.5;
+          backdrop.style.setProperty('--px', (-x * 16).toFixed(1) + 'px');
+          backdrop.style.setProperty('--py', (-y * 12).toFixed(1) + 'px');
+        });
+        hero.addEventListener('pointerleave', function () {
+          backdrop.style.setProperty('--px', '0px');
+          backdrop.style.setProperty('--py', '0px');
+        });
+      }
+
+      var bindCardSpotlights = function () {
+        if (reducedMotion) return;
+        var cards = document.querySelectorAll('.project-card');
+        cards.forEach(function (card) {
+          if (card.dataset.spotlightBound) return;
+          card.dataset.spotlightBound = '1';
+          card.addEventListener('pointermove', function (e) {
+            var r = card.getBoundingClientRect();
+            card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+            card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+          });
+        });
+      };
+      bindCardSpotlights();
+
+      // Atmospheric emerald embers particle canvas
+      var canvas = document.getElementById('embers-canvas');
+      if (canvas && canvas.getContext && !reducedMotion) {
+        var ctx = canvas.getContext('2d');
+        var embers = [];
+        var animId = null;
+
+        var resizeCanvas = function () {
+          var rect = canvas.parentElement.getBoundingClientRect();
+          var dpr = Math.min(window.devicePixelRatio || 1, 2);
+          canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+          canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        };
+
+        var createEmber = function (w, h, startBottom) {
+          return {
+            x: Math.random() * w,
+            y: startBottom ? h + Math.random() * 40 : Math.random() * h,
+            r: 0.8 + Math.random() * 2.1,
+            vy: -(0.22 + Math.random() * 0.55),
+            vx: (Math.random() - 0.35) * 0.28,
+            alpha: 0.2 + Math.random() * 0.55
+          };
+        };
+
+        var initEmbers = function () {
+          resizeCanvas();
+          var rect = canvas.parentElement.getBoundingClientRect();
+          embers = [];
+          for (var i = 0; i < 36; i++) {
+            embers.push(createEmber(rect.width, rect.height, false));
+          }
+        };
+
+        var step = function () {
+          if (document.hidden) {
+            animId = null;
+            return;
+          }
+          var rect = canvas.parentElement.getBoundingClientRect();
+          var w = rect.width;
+          var h = rect.height;
+          ctx.clearRect(0, 0, w, h);
+
+          for (var i = 0; i < embers.length; i++) {
+            var p = embers[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            if (p.y < -10 || p.x < -20 || p.x > w + 20) {
+              embers[i] = createEmber(w, h, true);
+              continue;
+            }
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(74, 222, 128, ' + p.alpha.toFixed(2) + ')';
+            ctx.fill();
+          }
+          animId = requestAnimationFrame(step);
+        };
+
+        initEmbers();
+        animId = requestAnimationFrame(step);
+
+        window.addEventListener('resize', resizeCanvas);
+        document.addEventListener('visibilitychange', function () {
+          if (!document.hidden && animId === null) {
+            animId = requestAnimationFrame(step);
+          }
+        });
+      }
+
+      // Live GitHub public repositories sync
       var GITHUB_USER = 'vince0611-ai';
       var grid = document.getElementById('projects-grid');
       if (!grid || typeof fetch !== 'function') return;
@@ -983,6 +1455,7 @@
 
           grid.textContent = '';
           grid.appendChild(fragment);
+          bindCardSpotlights();
         })
         .catch(function () {
           // Keep static fallback cards when offline or rate-limited.
