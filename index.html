@@ -1812,12 +1812,17 @@
       if (!bgAudio) return;
 
       bgAudio.volume = 0.45;
+      var audioStarted = false;
       var startAudio = function () {
+        if (audioStarted) return;
+        audioStarted = true;
         bgAudio.muted = false;
-        bgAudio.play().catch(function () {});
+        bgAudio.play().catch(function () { audioStarted = false; });
       };
 
       document.addEventListener('pointerdown', startAudio, { once: true, capture: true });
+      document.addEventListener('touchstart', startAudio, { once: true, capture: true, passive: true });
+      document.addEventListener('click', startAudio, { once: true, capture: true });
       document.addEventListener('keydown', startAudio, { once: true, capture: true });
 
       // ── Doom Magic Contact Form ──
