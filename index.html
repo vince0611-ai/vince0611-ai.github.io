@@ -1591,17 +1591,10 @@
                 <div class="doom-form-header">
                   <span class="section-eyebrow">Transmit a Signal</span>
                   <h3 class="doom-form-title">Send a Message</h3>
-                  <p class="doom-form-sub">Drop your name, email and message — it reaches me directly.</p>
+                  <p class="doom-form-sub">Drop your name, email and message — it is stored securely for me to review.</p>
                 </div>
 
-                <form
-                  id="doom-contact-form"
-                  action="https://formsubmit.co/vincentchang0611@gmail.com"
-                  method="POST"
-                >
-                  <!-- FormSubmit's built-in reCAPTCHA verification is enabled. -->
-                  <input type="hidden" name="_subject" value="[Vincent Site] New message from contact form" />
-                  <input type="hidden" name="_template" value="table" />
+                <form id="doom-contact-form" novalidate>
                   <!-- Anti-honeypot -->
                   <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
 
@@ -2031,8 +2024,94 @@
           requestAnimationFrame(drawBurst);
         };
 
-        // FormSubmit handles native POST submissions and presents its
-        // verification step before forwarding a message to the configured inbox.
+        // Save messages to Supabase instead of sending them by email.
+        if (form && submitBtn && submitLabel && statusEl) {
+          var SUPABASE_URL = 'https://chhjhvmsgwbvojdtpthy.supabase.co';
+          var SUPABASE_ANON_KEY = 'sb_publishable_Ku2whc-itW8QSk5LYdlHDw_FXhJ_ttm';
+
+          form.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            var name = document.getElementById('cf-name');
+            var email = document.getElementById('cf-email');
+            var message = document.getElementById('cf-message');
+            var honey = form.elements._honey;
+            var valid = true;
+
+            [name, email, message].forEach(function (field) {
+              if (!field || !field.value.trim()) {
+                if (field) field.style.borderColor = 'rgba(220,38,38,0.7)';
+                valid = false;
+              } else {
+                field.style.borderColor = '';
+              }
+            });
+            if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) {
+              email.style.borderColor = 'rgba(220,38,38,0.7)';
+              valid = false;
+            }
+
+            if (!valid) {
+              statusEl.className = 'doom-status error';
+              statusEl.style.display = '';
+              statusEl.textContent = '⚠ Fill in all fields correctly before transmitting.';
+              return;
+            }
+
+            if (honey && honey.value) {
+              form.reset();
+              statusEl.className = 'doom-status success';
+              statusEl.style.display = '';
+              statusEl.textContent = '⚡ Message transmitted.';
+              return;
+            }
+
+            var replyEmail = email.value.trim();
+            submitBtn.disabled = true;
+            submitLabel.textContent = 'Transmitting...';
+            statusEl.className = 'doom-status';
+            statusEl.style.display = 'none';
+
+            fetch(SUPABASE_URL + '/rest/v1/contact_messages', {
+              method: 'POST',
+              headers: {
+                apikey: SUPABASE_ANON_KEY,
+                Authorization: 'Bearer ' + SUPABASE_ANON_KEY,
+                'Content-Type': 'application/json',
+                Prefer: 'return=minimal'
+              },
+              body: JSON.stringify({
+                name: name.value.trim(),
+                email: replyEmail,
+                message: message.value.trim()
+              })
+            })
+              .then(function (res) {
+                if (!res.ok) throw new Error('status ' + res.status);
+                spawnBurst();
+                form.reset();
+                submitLabel.textContent = '✓ Transmitted!';
+                statusEl.className = 'doom-status success';
+                statusEl.style.display = '';
+                statusEl.textContent = '⚡ Message saved! I\'ll get back to you at ' + replyEmail + ' soon.';
+              })
+              .catch(function () {
+                submitLabel.textContent = 'Transmit';
+                statusEl.className = 'doom-status error';
+                statusEl.style.display = '';
+                statusEl.textContent = '✦ Unable to save the message. Please try again.';
+              })
+              .then(function () {
+                submitBtn.disabled = false;
+                setTimeout(function () { submitLabel.textContent = 'Transmit'; }, 4000);
+              });
+          });
+
+          ['cf-name', 'cf-email', 'cf-message'].forEach(function (id) {
+            var field = document.getElementById(id);
+            if (field) field.addEventListener('input', function () { field.style.borderColor = ''; });
+          });
+        }
       })();
 
 
