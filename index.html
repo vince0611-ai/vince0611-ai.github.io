@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vincent (@vince0611-ai) — Personal Homepage</title>
+  <meta
+    name="description"
+    content="Personal homepage and developer portfolio of Vincent (@vince0611-ai)."
+  />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23111827'/%3E%3Cpath d='M19 20l13 26 13-26h-6.5L32 34.5 25.5 20H19z' fill='%23ffffff'/%3E%3C/svg%3E"
+  />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (saved === 'dark' || (!saved && prefersDark)) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #fafafa;
+      --bg-elevated: #ffffff;
+      --bg-subtle: #f4f4f5;
+      --bg-header: rgba(250, 250, 250, 0.82);
+      --text: #18181b;
+      --text-muted: #52525b;
+      --text-soft: #71717a;
+      --border: #e4e4e7;
+      --border-hover: #d4d4d8;
+      --accent: #2563eb;
+      --accent-soft: rgba(37, 99, 235, 0.1);
+      --accent-text: #1d4ed8;
+      --success: #16a34a;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.06);
+      --radius: 14px;
+      --radius-sm: 10px;
+      --max-w: 960px;
+      --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #09090b;
+      --bg-elevated: #111114;
+      --bg-subtle: #18181b;
+      --bg-header: rgba(9, 9, 11, 0.82);
+      --text: #f4f4f5;
+      --text-muted: #a1a1aa;
+      --text-soft: #71717a;
+      --border: #27272a;
+      --border-hover: #3f3f46;
+      --accent: #60a5fa;
+      --accent-soft: rgba(96, 165, 250, 0.14);
+      --accent-text: #93c5fd;
+      --success: #4ade80;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background-color: var(--bg-header);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--text);
+      color: var(--bg);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-links a {
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+      background-color: var(--bg-subtle);
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      margin-left: 6px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background-color: var(--bg-elevated);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .theme-toggle:hover {
+      color: var(--text);
+      border-color: var(--border-hover);
+      background-color: var(--bg-subtle);
+    }
+
+    .icon-sun { display: none; }
+    .icon-moon { display: block; }
+    html[data-theme="dark"] .icon-sun { display: block; }
+    html[data-theme="dark"] .icon-moon { display: none; }
+
+    /* Hero */
+    .hero {
+      padding: 76px 0 56px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background-color: var(--bg-elevated);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--success);
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.18);
+    }
+
+    .hero h1 {
+      margin: 0 0 16px;
+      font-size: clamp(2.1rem, 5vw, 3.1rem);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      font-weight: 700;
+    }
+
+    .hero-subtitle {
+      margin: 0 0 28px;
+      max-width: 620px;
+      font-size: 1.125rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      font-weight: 500;
+      border: 1px solid transparent;
+      transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background-color: var(--text);
+      color: var(--bg);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-elevated);
+      color: var(--text);
+      border-color: var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--border-hover);
+      background-color: var(--bg-subtle);
+    }
+
+    /* Sections */
+    section {
+      padding: 56px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+    }
+
+    .section-meta {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-soft);
+    }
+
+    .section-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.88rem;
+      color: var(--accent-text);
+      font-weight: 500;
+    }
+
+    .section-link:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .about-copy p {
+      margin: 0 0 14px;
+      color: var(--text-muted);
+    }
+
+    .about-copy p:last-child {
+      margin-bottom: 0;
+    }
+
+    .info-card {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .info-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 14px;
+    }
+
+    .info-item-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-soft);
+      margin-bottom: 3px;
+    }
+
+    .info-item-value {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .tag {
+      padding: 3px 9px;
+      border-radius: 6px;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    /* Projects */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-hover);
+      box-shadow: var(--shadow-md);
+    }
+
+    .project-card-muted {
+      background-color: var(--bg-subtle);
+      border-style: dashed;
+    }
+
+    .project-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .project-name {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      word-break: break-word;
+    }
+
+    .project-badge {
+      flex-shrink: 0;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background-color: var(--accent-soft);
+      color: var(--accent-text);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+    }
+
+    .project-desc {
+      margin: 0 0 18px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .project-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-soft);
+    }
+
+    .project-meta-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .lang-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .lang-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--accent);
+    }
+
+    .project-arrow {
+      color: var(--text-muted);
+      transition: transform 0.15s ease, color 0.15s ease;
+    }
+
+    .project-card:hover .project-arrow {
+      transform: translate(2px, -2px);
+      color: var(--text);
+    }
+
+    /* Contact */
+    .contact-panel {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .contact-copy {
+      max-width: 480px;
+    }
+
+    .contact-copy h3 {
+      margin: 0 0 8px;
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .contact-copy p {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--text-muted);
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Footer */
+    .site-footer {
+      padding: 28px 0 40px;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--text-soft);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-inner a:hover {
+      color: var(--text);
+    }
+
+    @media (max-width: 720px) {
+      .about-grid,
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 52px 0 42px;
+      }
+
+      section {
+        padding: 42px 0;
+      }
+
+      .contact-panel {
+        padding: 22px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 0 18px;
+      }
+
+      .nav-links a {
+        padding: 6px 8px;
+        font-size: 0.85rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Vincent homepage top">
+        <span class="brand-mark" aria-hidden="true">V</span>
+        <span>vince0611-ai</span>
+      </a>
+
+      <div class="nav-group">
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#about">About</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <button
+          id="theme-toggle"
+          class="theme-toggle"
+          type="button"
+          aria-label="Toggle color theme"
+          title="Toggle light or dark mode"
+        >
+          <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="status-pill">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>vince0611-ai.github.io</span>
+        </div>
+        <h1>Hi, I'm Vincent.</h1>
+        <p class="hero-subtitle">
+          Developer and AI builder creating practical software tools, clean web interfaces, and thoughtful technical experiments.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projects">Explore Projects</a>
+          <a
+            class="btn btn-secondary"
+            href="https://github.com/vince0611-ai"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.755-1.335-1.755-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12z"/>
+            </svg>
+            GitHub Profile
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">About</h2>
+          <span class="section-meta">@vince0611-ai</span>
+        </div>
+
+        <div class="about-grid">
+          <!-- Customize your bio paragraphs below -->
+          <div class="about-copy">
+            <p>
+              Welcome to my corner of the web. I enjoy exploring AI workflows, building developer tools, and turning ideas into fast, focused software.
+            </p>
+            <p>
+              This site serves as a living index for my open-source repositories, side projects, and ongoing experiments hosted on GitHub.
+            </p>
+          </div>
+
+          <aside class="info-card" aria-label="Profile highlights">
+            <ul class="info-list">
+              <li>
+                <span class="info-item-label">Handle</span>
+                <span class="info-item-value">@vince0611-ai</span>
+              </li>
+              <li>
+                <span class="info-item-label">Focus Areas</span>
+                <div class="tag-list">
+                  <span class="tag">AI Engineering</span>
+                  <span class="tag">Web Apps</span>
+                  <span class="tag">Developer Tools</span>
+                  <span class="tag">Automation</span>
+                </div>
+              </li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Projects</h2>
+          </div>
+          <a
+            class="section-link"
+            href="https://github.com/vince0611-ai?tab=repositories"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            All repositories on GitHub &rarr;
+          </a>
+        </div>
+
+        <div id="projects-grid" class="projects-grid">
+          <a
+            class="project-card"
+            href="https://github.com/vince0611-ai/vince0611-ai.github.io"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <div>
+              <div class="project-top">
+                <h3 class="project-name">vince0611-ai.github.io</h3>
+                <span class="project-badge">Featured</span>
+              </div>
+              <p class="project-desc">
+                Personal homepage and developer portfolio hosted on GitHub Pages, built with semantic HTML, responsive CSS, and live repository sync.
+              </p>
+            </div>
+            <div class="project-footer">
+              <div class="project-meta-left">
+                <span class="lang-pill">
+                  <span class="lang-dot" aria-hidden="true"></span>
+                  <span>HTML / CSS / JS</span>
+                </span>
+              </div>
+              <span class="project-arrow" aria-hidden="true">&#8599;</span>
+            </div>
+          </a>
+
+          <a
+            class="project-card project-card-muted"
+            href="https://github.com/vince0611-ai?tab=repositories"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <div>
+              <div class="project-top">
+                <h3 class="project-name">More Projects on GitHub</h3>
+                <span class="project-badge">Live Sync</span>
+              </div>
+              <p class="project-desc">
+                New public repositories published under @vince0611-ai appear here automatically, or you can browse all repositories directly on GitHub.
+              </p>
+            </div>
+            <div class="project-footer">
+              <div class="project-meta-left">
+                <span>github.com/vince0611-ai</span>
+              </div>
+              <span class="project-arrow" aria-hidden="true">&#8599;</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Contact &amp; Links</h2>
+          <span class="section-meta">Connect</span>
+        </div>
+
+        <div class="contact-panel">
+          <div class="contact-copy">
+            <h3>Let's connect</h3>
+            <p>
+              Find my latest code, experiments, and updates on GitHub. Always happy to connect around software and AI projects.
+            </p>
+          </div>
+
+          <!-- Add extra links (e.g., mailto:, LinkedIn, or X) here whenever ready -->
+          <div class="contact-links">
+            <a
+              class="btn btn-primary"
+              href="https://github.com/vince0611-ai"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub
+            </a>
+            <a
+              class="btn btn-secondary"
+              href="https://vince0611-ai.github.io"
+            >
+              Homepage
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; <span id="year">2026</span> Vincent (@vince0611-ai)</span>
+      <a href="#top">Back to top &uarr;</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var yearEl = document.getElementById('year');
+      if (yearEl) {
+        yearEl.textContent = String(new Date().getFullYear());
+      }
+
+      var toggleBtn = document.getElementById('theme-toggle');
+      if (toggleBtn) {
+        var syncThemeLabel = function () {
+          var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+          toggleBtn.setAttribute('aria-pressed', String(isDark));
+        };
+        syncThemeLabel();
+
+        toggleBtn.addEventListener('click', function () {
+          var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+          var next = isDark ? 'light' : 'dark';
+          if (next === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+          } else {
+            document.documentElement.removeAttribute('data-theme');
+          }
+          try {
+            localStorage.setItem('theme', next);
+          } catch (e) {}
+          syncThemeLabel();
+        });
+      }
+
+      var GITHUB_USER = 'vince0611-ai';
+      var grid = document.getElementById('projects-grid');
+      if (!grid || typeof fetch !== 'function') return;
+
+      var langColors = {
+        JavaScript: '#f1e05a',
+        TypeScript: '#3178c6',
+        Python: '#3572A5',
+        HTML: '#e34c26',
+        CSS: '#563d7c',
+        Go: '#00ADD8',
+        Rust: '#dea584',
+        Shell: '#89e051'
+      };
+
+      var isSafeUrl = function (raw) {
+        try {
+          var parsed = new URL(raw);
+          return parsed.protocol === 'https:' || parsed.protocol === 'http:';
+        } catch (e) {
+          return false;
+        }
+      };
+
+      var buildRepoCard = function (repo) {
+        var card = document.createElement('a');
+        card.className = 'project-card';
+        card.href = isSafeUrl(repo.html_url) ? repo.html_url : 'https://github.com/' + GITHUB_USER;
+        card.target = '_blank';
+        card.rel = 'noopener noreferrer';
+
+        var topWrap = document.createElement('div');
+        var topRow = document.createElement('div');
+        topRow.className = 'project-top';
+
+        var title = document.createElement('h3');
+        title.className = 'project-name';
+        title.textContent = repo.name;
+        topRow.appendChild(title);
+
+        if (repo.name === GITHUB_USER + '.github.io') {
+          var badge = document.createElement('span');
+          badge.className = 'project-badge';
+          badge.textContent = 'Site';
+          topRow.appendChild(badge);
+        } else if (repo.fork) {
+          var forkBadge = document.createElement('span');
+          forkBadge.className = 'project-badge';
+          forkBadge.textContent = 'Fork';
+          topRow.appendChild(forkBadge);
+        }
+
+        var desc = document.createElement('p');
+        desc.className = 'project-desc';
+        if (repo.description) {
+          desc.textContent = repo.description;
+        } else if (repo.name === GITHUB_USER + '.github.io') {
+          desc.textContent = 'Personal homepage and developer portfolio hosted on GitHub Pages.';
+        } else {
+          desc.textContent = 'Public repository on GitHub.';
+        }
+
+        topWrap.appendChild(topRow);
+        topWrap.appendChild(desc);
+        card.appendChild(topWrap);
+
+        var footer = document.createElement('div');
+        footer.className = 'project-footer';
+
+        var metaLeft = document.createElement('div');
+        metaLeft.className = 'project-meta-left';
+
+        if (repo.language) {
+          var langPill = document.createElement('span');
+          langPill.className = 'lang-pill';
+
+          var dot = document.createElement('span');
+          dot.className = 'lang-dot';
+          dot.setAttribute('aria-hidden', 'true');
+          if (langColors[repo.language]) {
+            dot.style.backgroundColor = langColors[repo.language];
+          }
+
+          var langText = document.createElement('span');
+          langText.textContent = repo.language;
+
+          langPill.appendChild(dot);
+          langPill.appendChild(langText);
+          metaLeft.appendChild(langPill);
+        }
+
+        if (typeof repo.stargazers_count === 'number' && repo.stargazers_count > 0) {
+          var stars = document.createElement('span');
+          stars.textContent = '\u2605 ' + repo.stargazers_count;
+          metaLeft.appendChild(stars);
+        }
+
+        var arrow = document.createElement('span');
+        arrow.className = 'project-arrow';
+        arrow.setAttribute('aria-hidden', 'true');
+        arrow.textContent = '\u2197';
+
+        footer.appendChild(metaLeft);
+        footer.appendChild(arrow);
+        card.appendChild(footer);
+
+        return card;
+      };
+
+      fetch('https://api.github.com/users/' + GITHUB_USER + '/repos?sort=updated&per_page=6', {
+        headers: { Accept: 'application/vnd.github+json' }
+      })
+        .then(function (res) {
+          if (!res.ok) throw new Error('GitHub API status ' + res.status);
+          return res.json();
+        })
+        .then(function (repos) {
+          if (!Array.isArray(repos)) return;
+          var visible = repos.filter(function (r) { return r && !r.archived; }).slice(0, 6);
+          if (visible.length === 0) return;
+
+          var existingMuted = grid.querySelector('.project-card-muted');
+          var fragment = document.createDocumentFragment();
+          visible.forEach(function (repo) {
+            fragment.appendChild(buildRepoCard(repo));
+          });
+
+          if (visible.length === 1 && existingMuted) {
+            fragment.appendChild(existingMuted.cloneNode(true));
+          }
+
+          grid.textContent = '';
+          grid.appendChild(fragment);
+        })
+        .catch(function () {
+          // Keep static fallback cards when offline or rate-limited.
+        });
+    })();
+  </script>
+</body>
+</html>
