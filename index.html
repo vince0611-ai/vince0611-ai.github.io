@@ -106,7 +106,8 @@
     }
 
     a:focus-visible,
-    button:focus-visible {
+    button:focus-visible,
+    input:focus-visible {
       outline: 2px solid var(--accent);
       outline-offset: 3px;
       border-radius: 6px;
@@ -228,7 +229,7 @@
       min-height: 640px;
       display: flex;
       align-items: center;
-      padding: 104px 0 76px;
+      padding: 104px 0 88px;
       background-color: #020805;
       color: #f8fafc;
       overflow: hidden;
@@ -283,7 +284,7 @@
     .hero-content {
       position: relative;
       z-index: 4;
-      max-width: 680px;
+      max-width: 700px;
     }
 
     /* Poster Studio Lockup */
@@ -438,6 +439,7 @@
       letter-spacing: 0.05em;
       text-transform: uppercase;
       border: 1px solid transparent;
+      cursor: pointer;
       transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
     }
 
@@ -466,6 +468,30 @@
     .btn-glass:hover {
       border-color: #4ade80;
       background-color: rgba(16, 40, 27, 0.85);
+    }
+
+    .btn-audio .audio-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #94a3b8;
+      transition: background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-audio.is-playing {
+      border-color: #4ade80;
+      box-shadow: 0 0 20px rgba(34, 197, 94, 0.28);
+    }
+
+    .btn-audio.is-playing .audio-dot {
+      background-color: #4ade80;
+      box-shadow: 0 0 10px #4ade80;
+      animation: pulseDot 1.6s ease-in-out infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.7; }
     }
 
     html[data-theme="frost"] .section-btn-secondary {
@@ -839,7 +865,7 @@
 
     /* Footer */
     .site-footer {
-      padding: 28px 0 40px;
+      padding: 28px 0 86px;
       border-top: 1px solid var(--border);
       font-family: var(--font-tech);
       font-size: 0.82rem;
@@ -857,6 +883,167 @@
 
     .footer-inner a:hover {
       color: var(--accent);
+    }
+
+    /* Floating Background Soundtrack HUD */
+    .audio-hud {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 40;
+      width: min(360px, calc(100vw - 28px));
+      background-color: rgba(4, 13, 8, 0.88);
+      color: #f1f5f9;
+      border: 1px solid rgba(74, 222, 128, 0.34);
+      border-radius: 14px;
+      padding: 10px 12px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6), 0 0 22px rgba(34, 197, 94, 0.16);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .audio-hud.is-playing {
+      border-color: rgba(74, 222, 128, 0.65);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65), 0 0 26px rgba(34, 197, 94, 0.28);
+    }
+
+    .yt-stage {
+      position: absolute;
+      right: 0;
+      bottom: calc(100% + 10px);
+      width: 200px;
+      height: 113px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(74, 222, 128, 0.45);
+      background-color: #020805;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+      opacity: 0.001;
+      pointer-events: none;
+      transform: translateY(8px);
+      z-index: -1;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .audio-hud.is-video-open .yt-stage {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+      z-index: 2;
+    }
+
+    .hud-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hud-icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      border-radius: 9px;
+      border: 1px solid rgba(74, 222, 128, 0.28);
+      background-color: rgba(14, 34, 23, 0.78);
+      color: #e2e8f0;
+      cursor: pointer;
+      transition: color 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .hud-icon-btn:hover {
+      color: #4ade80;
+      border-color: #4ade80;
+      background-color: rgba(22, 52, 35, 0.9);
+    }
+
+    .hud-play-btn {
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.25), rgba(8, 20, 14, 0.95));
+      border-color: rgba(74, 222, 128, 0.5);
+      color: #86efac;
+    }
+
+    .hud-play-btn .icon-pause { display: none; }
+    .audio-hud.is-playing .hud-play-btn .icon-play { display: none; }
+    .audio-hud.is-playing .hud-play-btn .icon-pause { display: block; }
+
+    .hud-track {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .hud-track-top {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 1px;
+    }
+
+    .hud-status {
+      font-family: var(--font-tech);
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #86efac;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .hud-title {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #f1f5f9;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 11px;
+      flex-shrink: 0;
+    }
+
+    .eq-bars span {
+      display: block;
+      width: 2px;
+      height: 4px;
+      border-radius: 2px;
+      background-color: #4ade80;
+      opacity: 0.55;
+    }
+
+    .audio-hud.is-playing .eq-bars span {
+      opacity: 1;
+      animation: eqBounce 0.9s ease-in-out infinite alternate;
+    }
+
+    .audio-hud.is-playing .eq-bars span:nth-child(2) { animation-delay: 0.18s; }
+    .audio-hud.is-playing .eq-bars span:nth-child(3) { animation-delay: 0.36s; }
+    .audio-hud.is-playing .eq-bars span:nth-child(4) { animation-delay: 0.54s; }
+
+    @keyframes eqBounce {
+      from { height: 3px; }
+      to { height: 11px; }
+    }
+
+    .hud-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .hud-volume {
+      width: 58px;
+      accent-color: #22c55e;
+      cursor: pointer;
     }
 
     @media (max-width: 780px) {
@@ -900,6 +1087,17 @@
 
       .contact-panel {
         padding: 22px;
+      }
+
+      .audio-hud {
+        left: 14px;
+        right: 14px;
+        bottom: 14px;
+        width: auto;
+      }
+
+      .hud-volume {
+        display: none;
       }
     }
   </style>
@@ -992,6 +1190,10 @@
 
           <div class="hero-actions">
             <a class="btn btn-emerald" href="#projects">Explore Projects</a>
+            <button id="hero-audio-btn" class="btn btn-glass btn-audio" type="button" aria-pressed="false">
+              <span class="audio-dot" aria-hidden="true"></span>
+              <span id="hero-audio-label">Play Theme</span>
+            </button>
             <a
               class="btn btn-glass"
               href="https://github.com/vince0611-ai"
@@ -1188,6 +1390,82 @@
     </div>
   </footer>
 
+  <aside id="audio-hud" class="audio-hud" aria-label="Background soundtrack player">
+    <div id="yt-stage" class="yt-stage">
+      <div id="yt-player"></div>
+    </div>
+
+    <div class="hud-row">
+      <button
+        id="hud-play-btn"
+        class="hud-icon-btn hud-play-btn"
+        type="button"
+        aria-label="Play or pause background soundtrack"
+        aria-pressed="false"
+      >
+        <svg class="icon-play" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <polygon points="6,4 20,12 6,20"></polygon>
+        </svg>
+        <svg class="icon-pause" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <rect x="6" y="4" width="4" height="16"></rect>
+          <rect x="14" y="4" width="4" height="16"></rect>
+        </svg>
+      </button>
+
+      <div class="hud-track">
+        <div class="hud-track-top">
+          <span class="eq-bars" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </span>
+          <span id="hud-status" class="hud-status">Click anywhere to play</span>
+        </div>
+        <div class="hud-title" title="Avengers: Doomsday Theme | Epic Version — EpicTrailerMusicUK">
+          Avengers: Doomsday Theme
+        </div>
+      </div>
+
+      <div class="hud-controls">
+        <input
+          id="hud-volume"
+          class="hud-volume"
+          type="range"
+          min="0"
+          max="100"
+          value="45"
+          aria-label="Soundtrack volume"
+          title="Volume"
+        />
+        <button
+          id="hud-video-btn"
+          class="hud-icon-btn"
+          type="button"
+          aria-label="Show or hide YouTube player"
+          aria-pressed="false"
+          title="Show or hide YouTube player"
+        >
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+            <polygon points="10,9 15,12 10,15" fill="currentColor" stroke="none"></polygon>
+          </svg>
+        </button>
+        <a
+          class="hud-icon-btn"
+          href="https://www.youtube.com/watch?v=pxfkD9adUC0"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Open soundtrack on YouTube"
+          title="Open on YouTube"
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <line x1="10" y1="14" x2="21" y2="3"></line>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </aside>
+
   <script>
     (function () {
       var yearEl = document.getElementById('year');
@@ -1320,6 +1598,213 @@
           }
         });
       }
+
+      // YouTube background soundtrack player (video ID: pxfkD9adUC0)
+      var YT_VIDEO_ID = 'pxfkD9adUC0';
+      var audioHud = document.getElementById('audio-hud');
+      var hudPlayBtn = document.getElementById('hud-play-btn');
+      var hudStatus = document.getElementById('hud-status');
+      var hudVolume = document.getElementById('hud-volume');
+      var hudVideoBtn = document.getElementById('hud-video-btn');
+      var heroAudioBtn = document.getElementById('hero-audio-btn');
+      var heroAudioLabel = document.getElementById('hero-audio-label');
+
+      var ytPlayer = null;
+      var ytReady = false;
+      var isPlaying = false;
+      var pendingPlay = false;
+      var userPaused = false;
+
+      var initialVolume = 45;
+      try {
+        var savedVol = parseInt(localStorage.getItem('bgm_volume') || '', 10);
+        if (!isNaN(savedVol) && savedVol >= 0 && savedVol <= 100) {
+          initialVolume = savedVol;
+        }
+      } catch (e) {}
+      if (hudVolume) {
+        hudVolume.value = String(initialVolume);
+      }
+
+      var setPlayingUI = function (playing, statusText) {
+        isPlaying = playing;
+        if (audioHud) {
+          audioHud.classList.toggle('is-playing', playing);
+        }
+        if (hudPlayBtn) {
+          hudPlayBtn.setAttribute('aria-pressed', String(playing));
+        }
+        if (heroAudioBtn) {
+          heroAudioBtn.classList.toggle('is-playing', playing);
+          heroAudioBtn.setAttribute('aria-pressed', String(playing));
+        }
+        if (heroAudioLabel) {
+          heroAudioLabel.textContent = playing ? 'Pause Theme' : 'Play Theme';
+        }
+        if (hudStatus && statusText) {
+          hudStatus.textContent = statusText;
+        }
+      };
+
+      var playTrack = function () {
+        userPaused = false;
+        if (!ytReady || !ytPlayer) {
+          pendingPlay = true;
+          if (hudStatus) hudStatus.textContent = 'Loading Soundtrack...';
+          return;
+        }
+        pendingPlay = false;
+        try {
+          ytPlayer.unMute();
+          ytPlayer.setVolume(hudVolume ? parseInt(hudVolume.value, 10) : initialVolume);
+          ytPlayer.playVideo();
+        } catch (e) {}
+      };
+
+      var pauseTrack = function () {
+        userPaused = true;
+        pendingPlay = false;
+        if (ytReady && ytPlayer) {
+          try {
+            ytPlayer.pauseVideo();
+          } catch (e) {}
+        }
+        setPlayingUI(false, 'Paused');
+      };
+
+      var toggleTrack = function () {
+        if (isPlaying) {
+          pauseTrack();
+        } else {
+          playTrack();
+        }
+      };
+
+      if (hudPlayBtn) {
+        hudPlayBtn.addEventListener('click', toggleTrack);
+      }
+      if (heroAudioBtn) {
+        heroAudioBtn.addEventListener('click', toggleTrack);
+      }
+      if (hudVolume) {
+        hudVolume.addEventListener('input', function () {
+          var v = parseInt(hudVolume.value, 10);
+          try {
+            localStorage.setItem('bgm_volume', String(v));
+          } catch (e) {}
+          if (ytReady && ytPlayer) {
+            try {
+              ytPlayer.unMute();
+              ytPlayer.setVolume(v);
+            } catch (e) {}
+          }
+        });
+      }
+      if (hudVideoBtn && audioHud) {
+        hudVideoBtn.addEventListener('click', function () {
+          var open = audioHud.classList.toggle('is-video-open');
+          hudVideoBtn.setAttribute('aria-pressed', String(open));
+        });
+      }
+
+      // Auto-start audio on first user gesture if browser blocked initial autoplay
+      var onFirstGesture = function (e) {
+        if (userPaused || isPlaying) {
+          document.removeEventListener('click', onFirstGesture);
+          document.removeEventListener('keydown', onFirstGesture);
+          return;
+        }
+        if (
+          e && e.target &&
+          (
+            (hudPlayBtn && hudPlayBtn.contains(e.target)) ||
+            (heroAudioBtn && heroAudioBtn.contains(e.target)) ||
+            (hudVideoBtn && hudVideoBtn.contains(e.target)) ||
+            (hudVolume && hudVolume.contains(e.target))
+          )
+        ) {
+          return;
+        }
+        document.removeEventListener('click', onFirstGesture);
+        document.removeEventListener('keydown', onFirstGesture);
+        playTrack();
+      };
+      document.addEventListener('click', onFirstGesture);
+      document.addEventListener('keydown', onFirstGesture);
+
+      window.onYouTubeIframeAPIReady = function () {
+        if (!window.YT || !window.YT.Player) return;
+
+        var vars = {
+          autoplay: 1,
+          controls: 1,
+          loop: 1,
+          playlist: YT_VIDEO_ID,
+          playsinline: 1,
+          rel: 0,
+          modestbranding: 1,
+          enablejsapi: 1
+        };
+        if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+          vars.origin = window.location.origin;
+        }
+
+        ytPlayer = new window.YT.Player('yt-player', {
+          width: '200',
+          height: '113',
+          videoId: YT_VIDEO_ID,
+          playerVars: vars,
+          events: {
+            onReady: function (event) {
+              ytReady = true;
+              try {
+                var iframe = event.target.getIframe();
+                if (iframe) {
+                  iframe.setAttribute('allow', 'autoplay; encrypted-media');
+                  iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+                }
+                event.target.setVolume(hudVolume ? parseInt(hudVolume.value, 10) : initialVolume);
+                if (!userPaused) {
+                  event.target.playVideo();
+                }
+              } catch (e) {}
+              if (pendingPlay && !userPaused) {
+                playTrack();
+              }
+            },
+            onStateChange: function (event) {
+              if (!window.YT || !window.YT.PlayerState) return;
+              if (event.data === window.YT.PlayerState.PLAYING) {
+                document.removeEventListener('click', onFirstGesture);
+                document.removeEventListener('keydown', onFirstGesture);
+                setPlayingUI(true, 'Now Playing');
+              } else if (event.data === window.YT.PlayerState.ENDED) {
+                try {
+                  event.target.playVideo();
+                } catch (e) {}
+              } else if (event.data === window.YT.PlayerState.PAUSED) {
+                setPlayingUI(false, 'Paused');
+              } else if (event.data === window.YT.PlayerState.BUFFERING) {
+                if (hudStatus) hudStatus.textContent = 'Buffering...';
+              } else if (event.data === window.YT.PlayerState.CUED) {
+                setPlayingUI(false, 'Click anywhere to play');
+              }
+            },
+            onError: function () {
+              var localHint = window.location.protocol === 'file:' ? 'Host via HTTPS — Open YouTube' : 'Open on YouTube';
+              setPlayingUI(false, localHint);
+            }
+          }
+        });
+      };
+
+      var ytScript = document.createElement('script');
+      ytScript.src = 'https://www.youtube.com/iframe_api';
+      ytScript.async = true;
+      ytScript.onerror = function () {
+        setPlayingUI(false, 'Open on YouTube');
+      };
+      document.head.appendChild(ytScript);
 
       // Live GitHub public repositories sync
       var GITHUB_USER = 'vince0611-ai';
