@@ -1602,10 +1602,8 @@
                   id="doom-contact-form"
                   action="https://formsubmit.co/vincentchang0611@gmail.com"
                   method="POST"
-                  novalidate
                 >
-                  <!-- FormSubmit config: disable captcha, set subject -->
-                  <input type="hidden" name="_captcha" value="false" />
+                  <!-- FormSubmit's built-in reCAPTCHA verification is enabled. -->
                   <input type="hidden" name="_subject" value="[Vincent Site] New message from contact form" />
                   <input type="hidden" name="_template" value="table" />
                   <!-- Anti-honeypot -->
@@ -1678,7 +1676,7 @@
   </footer>
 
   <!-- HTML5 Background Soundtrack — plays automatically, loops forever -->
-  <audio id="bg-audio" src="assets/theme.webm" loop preload="auto"></audio>
+  <audio id="bg-audio" src="assets/theme.webm" loop preload="auto" autoplay muted></audio>
 
   <aside id="audio-hud" class="audio-hud" aria-label="Background soundtrack player">
     <div class="hud-row">
@@ -1932,28 +1930,25 @@
         });
       }
 
-      // Try immediate autoplay (works when browser allows it, e.g. GitHub Pages after first visit)
-      bgAudio.muted = false;
-      bgAudio.play().catch(function () {
-        // Muted autoplay — unmute on first user interaction
-        bgAudio.muted = true;
-        bgAudio.play().then(function () {
-          setPlayingUI(false, 'Click anywhere to unmute');
-          var onGesture = function (e) {
-            if (userPaused) { document.removeEventListener('click', onGesture); document.removeEventListener('keydown', onGesture); return; }
-            var target = e && e.target;
-            if (hudPlayBtn && target && hudPlayBtn.contains(target)) return;
-            if (heroAudioBtn && target && heroAudioBtn.contains(target)) return;
-            document.removeEventListener('click', onGesture);
-            document.removeEventListener('keydown', onGesture);
-            bgAudio.muted = false;
-          };
-          document.addEventListener('click', onGesture);
-          document.addEventListener('keydown', onGesture);
-        }).catch(function () {
-          // Fully blocked; notify user
-          setPlayingUI(false, 'Click Play to start');
-        });
+      // Browsers generally require autoplay to start muted. Unmute on the first
+      // user gesture; the player buttons also let visitors start audio directly.
+      bgAudio.muted = true;
+      bgAudio.play().then(function () {
+        setPlayingUI(true, 'Playing muted — interact to unmute');
+        var onGesture = function (e) {
+          if (userPaused) { document.removeEventListener('click', onGesture); document.removeEventListener('keydown', onGesture); return; }
+          var target = e && e.target;
+          if (hudPlayBtn && target && hudPlayBtn.contains(target)) return;
+          if (heroAudioBtn && target && heroAudioBtn.contains(target)) return;
+          document.removeEventListener('click', onGesture);
+          document.removeEventListener('keydown', onGesture);
+          bgAudio.muted = false;
+          setPlayingUI(true, 'Now Playing');
+        };
+        document.addEventListener('click', onGesture);
+        document.addEventListener('keydown', onGesture);
+      }).catch(function () {
+        setPlayingUI(false, 'Click Play to start');
       });
 
       // ── Doom Magic Contact Form ──
@@ -2162,80 +2157,8 @@
           requestAnimationFrame(drawBurst);
         };
 
-        // ── Form submit via fetch (AJAX) ──
-        if (form && submitBtn && statusEl) {
-          form.addEventListener('submit', function (e) {
-            e.preventDefault();
-
-            var name = document.getElementById('cf-name');
-            var email = document.getElementById('cf-email');
-            var message = document.getElementById('cf-message');
-
-            // Basic validation
-            var valid = true;
-            [name, email, message].forEach(function (field) {
-              if (!field || !field.value.trim()) {
-                field && (field.style.borderColor = 'rgba(220,38,38,0.7)');
-                valid = false;
-              } else {
-                field.style.borderColor = '';
-              }
-            });
-            if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) {
-              email.style.borderColor = 'rgba(220,38,38,0.7)';
-              valid = false;
-            }
-
-            if (!valid) {
-              statusEl.className = 'doom-status error';
-              statusEl.textContent = '⚠ Fill in all fields correctly before transmitting.';
-              return;
-            }
-
-            // Lock UI
-            submitBtn.disabled = true;
-            submitLabel.textContent = 'Transmitting...';
-            statusEl.className = 'doom-status';
-            statusEl.style.display = 'none';
-
-            var data = new FormData(form);
-
-            fetch(form.action, {
-              method: 'POST',
-              body: data,
-              headers: { Accept: 'application/json' }
-            })
-              .then(function (res) {
-                if (res.ok || res.status === 200 || res.status === 302) {
-                  spawnBurst();
-                  form.reset();
-                  submitLabel.textContent = '✓ Transmitted!';
-                  statusEl.className = 'doom-status success';
-                  statusEl.textContent = '⚡ Message transmitted! I\'ll get back to you at ' + (email ? email.value : 'your email') + ' soon.';
-                  setTimeout(function () {
-                    submitBtn.disabled = false;
-                    submitLabel.textContent = 'Transmit';
-                  }, 4000);
-                } else {
-                  throw new Error('status ' + res.status);
-                }
-              })
-              .catch(function () {
-                // Fallback: native submit (FormSubmit will redirect to their thank-you page)
-                submitBtn.disabled = false;
-                submitLabel.textContent = 'Transmit';
-                statusEl.className = 'doom-status error';
-                statusEl.textContent = '✦ Network issue — trying direct submission…';
-                setTimeout(function () { form.submit(); }, 900);
-              });
-          });
-
-          // Clear red borders on typing
-          ['cf-name','cf-email','cf-message'].forEach(function (id) {
-            var el = document.getElementById(id);
-            if (el) el.addEventListener('input', function () { el.style.borderColor = ''; });
-          });
-        }
+        // FormSubmit handles native POST submissions and presents its
+        // verification step before forwarding a message to the configured inbox.
       })();
 
 
