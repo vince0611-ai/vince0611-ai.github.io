@@ -825,42 +825,282 @@
       color: var(--accent);
     }
 
-    /* Contact */
-    .contact-panel {
-      background: linear-gradient(135deg, var(--bg-surface), var(--bg-subtle));
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 30px;
-      box-shadow: var(--shadow-card);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-      flex-wrap: wrap;
+    /* ── Contact Form (Doom Magic) ── */
+    .contact-wrap {
+      position: relative;
     }
 
-    .contact-copy {
-      max-width: 500px;
-    }
-
-    .contact-copy h3 {
-      margin: 0 0 8px;
-      font-family: var(--font-tech);
-      font-size: 1.2rem;
-      font-weight: 700;
-      letter-spacing: 0.03em;
-    }
-
-    .contact-copy p {
-      margin: 0;
-      font-size: 0.95rem;
-      color: var(--text-muted);
-    }
-
-    .contact-links {
+    .contact-links-row {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
+      margin-bottom: 36px;
+    }
+
+    /* Magic portal card */
+    .doom-form-card {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      background: rgba(4, 14, 9, 0.82);
+      border: 1px solid rgba(74, 222, 128, 0.28);
+      box-shadow:
+        0 0 0 1px rgba(74, 222, 128, 0.08),
+        0 20px 60px rgba(0, 0, 0, 0.6),
+        0 0 40px rgba(34, 197, 94, 0.08) inset;
+      backdrop-filter: blur(16px);
+    }
+
+    #rune-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.65;
+    }
+
+    .doom-form-inner {
+      position: relative;
+      z-index: 1;
+      padding: 36px 40px 40px;
+    }
+
+    .doom-form-header {
+      margin-bottom: 28px;
+      text-align: center;
+    }
+
+    .doom-form-header .section-eyebrow {
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .doom-form-title {
+      margin: 0 0 8px;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 800;
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: linear-gradient(180deg, #ffffff 0%, #86efac 60%, #22c55e 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: none;
+    }
+
+    .doom-form-sub {
+      margin: 0;
+      font-size: 0.96rem;
+      color: var(--text-muted);
+    }
+
+    /* Form fields */
+    .doom-form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .doom-field {
+      position: relative;
+    }
+
+    .doom-field.full {
+      grid-column: 1 / -1;
+    }
+
+    .doom-label {
+      display: block;
+      font-family: var(--font-tech);
+      font-size: 0.74rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 7px;
+    }
+
+    .doom-input,
+    .doom-textarea {
+      width: 100%;
+      padding: 12px 16px;
+      background: rgba(8, 24, 16, 0.75);
+      border: 1px solid rgba(74, 222, 128, 0.22);
+      border-radius: 10px;
+      color: #f1f5f9;
+      font-family: var(--font-sans);
+      font-size: 0.96rem;
+      outline: none;
+      resize: none;
+      transition:
+        border-color 0.22s ease,
+        box-shadow 0.22s ease,
+        background 0.22s ease;
+      -webkit-appearance: none;
+    }
+
+    .doom-input::placeholder,
+    .doom-textarea::placeholder {
+      color: rgba(167, 184, 174, 0.45);
+    }
+
+    .doom-input:focus,
+    .doom-textarea:focus {
+      border-color: rgba(74, 222, 128, 0.75);
+      background: rgba(10, 30, 20, 0.9);
+      box-shadow:
+        0 0 0 3px rgba(34, 197, 94, 0.14),
+        0 0 20px rgba(34, 197, 94, 0.18) inset;
+    }
+
+    .doom-textarea {
+      min-height: 130px;
+      line-height: 1.6;
+    }
+
+    /* Field glow line */
+    .doom-field::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 10%;
+      width: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #4ade80, transparent);
+      border-radius: 1px;
+      transition: width 0.35s ease, left 0.35s ease;
+      pointer-events: none;
+    }
+
+    .doom-field:focus-within::after {
+      left: 5%;
+      width: 90%;
+    }
+
+    /* Submit button */
+    .doom-submit-wrap {
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .doom-submit {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 44px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      font-family: var(--font-tech);
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #031108;
+      background: linear-gradient(135deg, #22c55e 0%, #15803d 100%);
+      box-shadow:
+        0 6px 24px rgba(34, 197, 94, 0.38),
+        0 0 0 1px rgba(134, 239, 172, 0.4);
+      overflow: hidden;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+    }
+
+    .doom-submit::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0) 60%);
+      pointer-events: none;
+    }
+
+    .doom-submit .submit-shimmer {
+      position: absolute;
+      top: -50%;
+      left: -75%;
+      width: 50%;
+      height: 200%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.28), transparent);
+      transform: skewX(-20deg);
+      transition: left 0.55s ease;
+      pointer-events: none;
+    }
+
+    .doom-submit:hover .submit-shimmer {
+      left: 125%;
+    }
+
+    .doom-submit:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        0 12px 32px rgba(34, 197, 94, 0.5),
+        0 0 0 1px rgba(134, 239, 172, 0.6);
+    }
+
+    .doom-submit:active {
+      transform: translateY(0);
+    }
+
+    .doom-submit:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .doom-submit .submit-icon {
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+
+    .doom-submit:hover .submit-icon {
+      transform: translateX(3px) rotate(-5deg);
+    }
+
+    /* Status message */
+    .doom-status {
+      display: none;
+      margin-top: 18px;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-family: var(--font-tech);
+      font-size: 0.9rem;
+      text-align: center;
+      letter-spacing: 0.04em;
+    }
+
+    .doom-status.success {
+      display: block;
+      background: rgba(22, 163, 74, 0.14);
+      border: 1px solid rgba(74, 222, 128, 0.45);
+      color: #86efac;
+    }
+
+    .doom-status.error {
+      display: block;
+      background: rgba(220, 38, 38, 0.12);
+      border: 1px solid rgba(220, 38, 38, 0.4);
+      color: #fca5a5;
+    }
+
+    /* Burst particles overlay */
+    #burst-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    @media (max-width: 600px) {
+      .doom-form-grid { grid-template-columns: 1fr; }
+      .doom-form-inner { padding: 24px 20px 28px; }
+      .doom-submit { padding: 13px 28px; font-size: 0.9rem; }
     }
 
     /* Footer */
@@ -1327,16 +1567,9 @@
             </div>
           </div>
 
-          <div class="contact-panel">
-            <div class="contact-copy">
-              <h3>Let's connect</h3>
-              <p>
-                Find my latest repositories, builds, and experiments on GitHub. Always open to collaborating on software and AI projects.
-              </p>
-            </div>
-
-            <!-- Add extra links (e.g., mailto:, LinkedIn, or X) here whenever ready -->
-            <div class="contact-links">
+          <div class="contact-wrap">
+            <!-- Quick links row -->
+            <div class="contact-links-row">
               <a
                 class="btn btn-emerald"
                 href="https://github.com/vince0611-ai"
@@ -1346,11 +1579,90 @@
                 GitHub
               </a>
               <a
-                class="btn btn-glass section-btn-secondary"
-                href="https://vince0611-ai.github.io"
+                class="btn btn-glass"
+                href="mailto:vincentchang0611@gmail.com"
               >
-                Homepage
+                vincentchang0611@gmail.com
               </a>
+            </div>
+
+            <!-- Magic Doom Contact Form -->
+            <div class="doom-form-card">
+              <canvas id="rune-canvas" aria-hidden="true"></canvas>
+              <canvas id="burst-canvas" aria-hidden="true"></canvas>
+
+              <div class="doom-form-inner">
+                <div class="doom-form-header">
+                  <span class="section-eyebrow">Transmit a Signal</span>
+                  <h3 class="doom-form-title">Send a Message</h3>
+                  <p class="doom-form-sub">Drop your name, email and message — it reaches me directly.</p>
+                </div>
+
+                <form
+                  id="doom-contact-form"
+                  action="https://formsubmit.co/vincentchang0611@gmail.com"
+                  method="POST"
+                  novalidate
+                >
+                  <!-- FormSubmit config: disable captcha, set subject -->
+                  <input type="hidden" name="_captcha" value="false" />
+                  <input type="hidden" name="_subject" value="[Vincent Site] New message from contact form" />
+                  <input type="hidden" name="_template" value="table" />
+                  <!-- Anti-honeypot -->
+                  <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+
+                  <div class="doom-form-grid">
+                    <div class="doom-field">
+                      <label class="doom-label" for="cf-name">Name</label>
+                      <input
+                        class="doom-input"
+                        id="cf-name"
+                        name="name"
+                        type="text"
+                        placeholder="Your name"
+                        autocomplete="name"
+                        required
+                      />
+                    </div>
+
+                    <div class="doom-field">
+                      <label class="doom-label" for="cf-email">Email</label>
+                      <input
+                        class="doom-input"
+                        id="cf-email"
+                        name="email"
+                        type="email"
+                        placeholder="your@email.com"
+                        autocomplete="email"
+                        required
+                      />
+                    </div>
+
+                    <div class="doom-field full">
+                      <label class="doom-label" for="cf-message">Message</label>
+                      <textarea
+                        class="doom-textarea"
+                        id="cf-message"
+                        name="message"
+                        placeholder="What's on your mind?"
+                        required
+                      ></textarea>
+                    </div>
+                  </div>
+
+                  <div class="doom-submit-wrap">
+                    <button class="doom-submit" type="submit" id="doom-submit-btn">
+                      <span class="submit-shimmer" aria-hidden="true"></span>
+                      <svg class="submit-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="22" y1="2" x2="11" y2="13"></line>
+                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                      </svg>
+                      <span id="submit-label">Transmit</span>
+                    </button>
+                    <div id="doom-status" class="doom-status" role="status" aria-live="polite"></div>
+                  </div>
+                </form>
+              </div>
             </div>
           </div>
         </div>
@@ -1644,7 +1956,289 @@
         });
       });
 
-      // Live GitHub public repositories sync
+      // ── Doom Magic Contact Form ──
+      (function () {
+        var runeCanvas = document.getElementById('rune-canvas');
+        var burstCanvas = document.getElementById('burst-canvas');
+        var form = document.getElementById('doom-contact-form');
+        var submitBtn = document.getElementById('doom-submit-btn');
+        var submitLabel = document.getElementById('submit-label');
+        var statusEl = document.getElementById('doom-status');
+
+        // ── Rune canvas background magic ──
+        if (runeCanvas && runeCanvas.getContext && !reducedMotion) {
+          var rCtx = runeCanvas.getContext('2d');
+          var rParticles = [];
+          var runes = ['\u16A0','\u16B1','\u16C1','\u16D2','\u16E0','\u16A6','\u16B9','\u16CF','\u16DA','\u16E6'];
+          var rAnimId = null;
+          var runeRings = [];
+
+          var resizeRune = function () {
+            var card = runeCanvas.parentElement;
+            var dpr = Math.min(window.devicePixelRatio || 1, 2);
+            var w = card.offsetWidth;
+            var h = card.offsetHeight;
+            runeCanvas.width = Math.max(1, Math.floor(w * dpr));
+            runeCanvas.height = Math.max(1, Math.floor(h * dpr));
+            runeCanvas.style.width = w + 'px';
+            runeCanvas.style.height = h + 'px';
+            rCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            return { w: w, h: h };
+          };
+
+          var dim = resizeRune();
+
+          // Floating rune particles
+          for (var i = 0; i < 22; i++) {
+            rParticles.push({
+              x: Math.random() * dim.w,
+              y: Math.random() * dim.h,
+              r: runes[Math.floor(Math.random() * runes.length)],
+              vx: (Math.random() - 0.5) * 0.18,
+              vy: -(0.1 + Math.random() * 0.22),
+              alpha: 0.08 + Math.random() * 0.22,
+              size: 10 + Math.random() * 18,
+              rot: Math.random() * Math.PI * 2,
+              rotV: (Math.random() - 0.5) * 0.008
+            });
+          }
+
+          // Magic concentric rings
+          runeRings = [
+            { r: 0, maxR: Math.min(dim.w, dim.h) * 0.38, angle: 0, speed: 0.004, alpha: 0.18, dash: [14, 8], segments: 6 },
+            { r: 0, maxR: Math.min(dim.w, dim.h) * 0.28, angle: Math.PI / 6, speed: -0.007, alpha: 0.12, dash: [6, 10], segments: 4 },
+            { r: 0, maxR: Math.min(dim.w, dim.h) * 0.18, angle: 0, speed: 0.012, alpha: 0.22, dash: [4, 6], segments: 3 }
+          ];
+          runeRings.forEach(function (ring, i) {
+            ring.r = ring.maxR;
+          });
+
+          var drawRune = function () {
+            var card = runeCanvas.parentElement;
+            var w = card.offsetWidth;
+            var h = card.offsetHeight;
+            rCtx.clearRect(0, 0, w, h);
+
+            var cx = w * 0.82;
+            var cy = h * 0.5;
+
+            // Draw rotating rings
+            runeRings.forEach(function (ring) {
+              ring.angle += ring.speed;
+              rCtx.save();
+              rCtx.translate(cx, cy);
+              rCtx.rotate(ring.angle);
+              rCtx.beginPath();
+              rCtx.arc(0, 0, ring.r, 0, Math.PI * 2);
+              rCtx.setLineDash(ring.dash);
+              rCtx.strokeStyle = 'rgba(74,222,128,' + ring.alpha + ')';
+              rCtx.lineWidth = 1;
+              rCtx.stroke();
+              rCtx.setLineDash([]);
+
+              // Triangle nodes on ring
+              for (var s = 0; s < ring.segments; s++) {
+                var a = (Math.PI * 2 / ring.segments) * s;
+                var nx = Math.cos(a) * ring.r;
+                var ny = Math.sin(a) * ring.r;
+                rCtx.beginPath();
+                rCtx.arc(nx, ny, 2.5, 0, Math.PI * 2);
+                rCtx.fillStyle = 'rgba(74,222,128,' + (ring.alpha * 2.2) + ')';
+                rCtx.fill();
+              }
+              rCtx.restore();
+            });
+
+            // Connecting lines between ring nodes (sigil)
+            rCtx.save();
+            rCtx.translate(cx, cy);
+            var outerR = runeRings[0].r;
+            var seg = runeRings[0].segments;
+            rCtx.beginPath();
+            for (var s2 = 0; s2 < seg; s2++) {
+              var a1 = (Math.PI * 2 / seg) * s2 + runeRings[0].angle;
+              var a2 = (Math.PI * 2 / seg) * ((s2 + 2) % seg) + runeRings[0].angle;
+              rCtx.moveTo(Math.cos(a1) * outerR, Math.sin(a1) * outerR);
+              rCtx.lineTo(Math.cos(a2) * outerR, Math.sin(a2) * outerR);
+            }
+            rCtx.strokeStyle = 'rgba(34,197,94,0.1)';
+            rCtx.lineWidth = 0.8;
+            rCtx.stroke();
+            rCtx.restore();
+
+            // Green radial glow at center-right
+            var grad = rCtx.createRadialGradient(cx, cy, 0, cx, cy, runeRings[0].maxR * 1.1);
+            grad.addColorStop(0, 'rgba(34,197,94,0.07)');
+            grad.addColorStop(1, 'rgba(34,197,94,0)');
+            rCtx.fillStyle = grad;
+            rCtx.fillRect(0, 0, w, h);
+
+            // Floating rune chars
+            rParticles.forEach(function (p) {
+              p.x += p.vx;
+              p.y += p.vy;
+              p.rot += p.rotV;
+              if (p.y < -30) { p.y = h + 20; p.x = Math.random() * w; }
+              if (p.x < -20 || p.x > w + 20) { p.x = Math.random() * w; p.y = h + 20; }
+
+              rCtx.save();
+              rCtx.translate(p.x, p.y);
+              rCtx.rotate(p.rot);
+              rCtx.font = p.size + 'px serif';
+              rCtx.fillStyle = 'rgba(74,222,128,' + p.alpha.toFixed(2) + ')';
+              rCtx.textAlign = 'center';
+              rCtx.textBaseline = 'middle';
+              rCtx.fillText(p.r, 0, 0);
+              rCtx.restore();
+            });
+
+            rAnimId = requestAnimationFrame(drawRune);
+          };
+
+          drawRune();
+          window.addEventListener('resize', function () { resizeRune(); });
+
+          document.addEventListener('visibilitychange', function () {
+            if (!document.hidden && rAnimId === null) {
+              rAnimId = requestAnimationFrame(drawRune);
+            }
+          });
+        }
+
+        // ── Burst particles on submit ──
+        var spawnBurst = function () {
+          if (!burstCanvas || !burstCanvas.getContext || reducedMotion) return;
+          var bCtx = burstCanvas.getContext('2d');
+          var card = burstCanvas.parentElement;
+          burstCanvas.width = card.offsetWidth;
+          burstCanvas.height = card.offsetHeight;
+          burstCanvas.style.width = card.offsetWidth + 'px';
+          burstCanvas.style.height = card.offsetHeight + 'px';
+
+          var cx = card.offsetWidth / 2;
+          var cy = card.offsetHeight / 2;
+          var particles = [];
+
+          for (var i = 0; i < 72; i++) {
+            var angle = (Math.PI * 2 / 72) * i + (Math.random() - 0.5) * 0.3;
+            var speed = 1.8 + Math.random() * 4.5;
+            var size = 1.5 + Math.random() * 3.5;
+            particles.push({
+              x: cx, y: cy,
+              vx: Math.cos(angle) * speed,
+              vy: Math.sin(angle) * speed,
+              alpha: 0.9 + Math.random() * 0.1,
+              size: size,
+              decay: 0.014 + Math.random() * 0.012,
+              glow: Math.random() > 0.6
+            });
+          }
+
+          var drawBurst = function () {
+            bCtx.clearRect(0, 0, burstCanvas.width, burstCanvas.height);
+            var alive = false;
+            particles.forEach(function (p) {
+              if (p.alpha <= 0) return;
+              alive = true;
+              p.x += p.vx;
+              p.y += p.vy;
+              p.vx *= 0.97;
+              p.vy *= 0.97;
+              p.alpha -= p.decay;
+              bCtx.beginPath();
+              bCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+              bCtx.fillStyle = 'rgba(74,222,128,' + Math.max(0, p.alpha).toFixed(2) + ')';
+              bCtx.fill();
+              if (p.glow) {
+                bCtx.shadowColor = '#4ade80';
+                bCtx.shadowBlur = 8;
+                bCtx.fill();
+                bCtx.shadowBlur = 0;
+              }
+            });
+            if (alive) requestAnimationFrame(drawBurst);
+            else bCtx.clearRect(0, 0, burstCanvas.width, burstCanvas.height);
+          };
+          requestAnimationFrame(drawBurst);
+        };
+
+        // ── Form submit via fetch (AJAX) ──
+        if (form && submitBtn && statusEl) {
+          form.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            var name = document.getElementById('cf-name');
+            var email = document.getElementById('cf-email');
+            var message = document.getElementById('cf-message');
+
+            // Basic validation
+            var valid = true;
+            [name, email, message].forEach(function (field) {
+              if (!field || !field.value.trim()) {
+                field && (field.style.borderColor = 'rgba(220,38,38,0.7)');
+                valid = false;
+              } else {
+                field.style.borderColor = '';
+              }
+            });
+            if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) {
+              email.style.borderColor = 'rgba(220,38,38,0.7)';
+              valid = false;
+            }
+
+            if (!valid) {
+              statusEl.className = 'doom-status error';
+              statusEl.textContent = '⚠ Fill in all fields correctly before transmitting.';
+              return;
+            }
+
+            // Lock UI
+            submitBtn.disabled = true;
+            submitLabel.textContent = 'Transmitting...';
+            statusEl.className = 'doom-status';
+            statusEl.style.display = 'none';
+
+            var data = new FormData(form);
+
+            fetch(form.action, {
+              method: 'POST',
+              body: data,
+              headers: { Accept: 'application/json' }
+            })
+              .then(function (res) {
+                if (res.ok || res.status === 200 || res.status === 302) {
+                  spawnBurst();
+                  form.reset();
+                  submitLabel.textContent = '✓ Transmitted!';
+                  statusEl.className = 'doom-status success';
+                  statusEl.textContent = '⚡ Message transmitted! I\'ll get back to you at ' + (email ? email.value : 'your email') + ' soon.';
+                  setTimeout(function () {
+                    submitBtn.disabled = false;
+                    submitLabel.textContent = 'Transmit';
+                  }, 4000);
+                } else {
+                  throw new Error('status ' + res.status);
+                }
+              })
+              .catch(function () {
+                // Fallback: native submit (FormSubmit will redirect to their thank-you page)
+                submitBtn.disabled = false;
+                submitLabel.textContent = 'Transmit';
+                statusEl.className = 'doom-status error';
+                statusEl.textContent = '✦ Network issue — trying direct submission…';
+                setTimeout(function () { form.submit(); }, 900);
+              });
+          });
+
+          // Clear red borders on typing
+          ['cf-name','cf-email','cf-message'].forEach(function (id) {
+            var el = document.getElementById(id);
+            if (el) el.addEventListener('input', function () { el.style.borderColor = ''; });
+          });
+        }
+      })();
+
+
       var GITHUB_USER = 'vince0611-ai';
       var grid = document.getElementById('projects-grid');
       if (!grid || typeof fetch !== 'function') return;
