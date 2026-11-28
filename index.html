@@ -908,31 +908,6 @@
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65), 0 0 26px rgba(34, 197, 94, 0.28);
     }
 
-    .yt-stage {
-      position: absolute;
-      right: 0;
-      bottom: calc(100% + 10px);
-      width: 200px;
-      height: 113px;
-      border-radius: 10px;
-      overflow: hidden;
-      border: 1px solid rgba(74, 222, 128, 0.45);
-      background-color: #020805;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
-      opacity: 0.001;
-      pointer-events: none;
-      transform: translateY(8px);
-      z-index: -1;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-    }
-
-    .audio-hud.is-video-open .yt-stage {
-      opacity: 1;
-      pointer-events: auto;
-      transform: translateY(0);
-      z-index: 2;
-    }
-
     .hud-row {
       display: flex;
       align-items: center;
@@ -1390,11 +1365,10 @@
     </div>
   </footer>
 
-  <aside id="audio-hud" class="audio-hud" aria-label="Background soundtrack player">
-    <div id="yt-stage" class="yt-stage">
-      <div id="yt-player"></div>
-    </div>
+  <!-- HTML5 Background Soundtrack — plays automatically, loops forever -->
+  <audio id="bg-audio" src="assets/theme.webm" loop preload="auto"></audio>
 
+  <aside id="audio-hud" class="audio-hud" aria-label="Background soundtrack player">
     <div class="hud-row">
       <button
         id="hud-play-btn"
@@ -1435,33 +1409,6 @@
           aria-label="Soundtrack volume"
           title="Volume"
         />
-        <button
-          id="hud-video-btn"
-          class="hud-icon-btn"
-          type="button"
-          aria-label="Show or hide YouTube player"
-          aria-pressed="false"
-          title="Show or hide YouTube player"
-        >
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="2" y="5" width="20" height="14" rx="2"></rect>
-            <polygon points="10,9 15,12 10,15" fill="currentColor" stroke="none"></polygon>
-          </svg>
-        </button>
-        <a
-          class="hud-icon-btn"
-          href="https://www.youtube.com/watch?v=pxfkD9adUC0"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Open soundtrack on YouTube"
-          title="Open on YouTube"
-        >
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-            <polyline points="15 3 21 3 21 9"></polyline>
-            <line x1="10" y1="14" x2="21" y2="3"></line>
-          </svg>
-        </a>
       </div>
     </div>
   </aside>
@@ -1599,22 +1546,18 @@
         });
       }
 
-      // YouTube background soundtrack player (video ID: pxfkD9adUC0)
-      var YT_VIDEO_ID = 'pxfkD9adUC0';
+      // HTML5 Background Soundtrack — theme.webm
+      var bgAudio = document.getElementById('bg-audio');
       var audioHud = document.getElementById('audio-hud');
       var hudPlayBtn = document.getElementById('hud-play-btn');
       var hudStatus = document.getElementById('hud-status');
       var hudVolume = document.getElementById('hud-volume');
-      var hudVideoBtn = document.getElementById('hud-video-btn');
       var heroAudioBtn = document.getElementById('hero-audio-btn');
       var heroAudioLabel = document.getElementById('hero-audio-label');
 
-      var ytPlayer = null;
-      var ytReady = false;
-      var isPlaying = false;
-      var pendingPlay = false;
-      var userPaused = false;
+      if (!bgAudio) return;
 
+      // Restore saved volume
       var initialVolume = 45;
       try {
         var savedVol = parseInt(localStorage.getItem('bgm_volume') || '', 10);
@@ -1622,189 +1565,84 @@
           initialVolume = savedVol;
         }
       } catch (e) {}
-      if (hudVolume) {
-        hudVolume.value = String(initialVolume);
-      }
+      bgAudio.volume = initialVolume / 100;
+      if (hudVolume) hudVolume.value = String(initialVolume);
 
       var setPlayingUI = function (playing, statusText) {
-        isPlaying = playing;
-        if (audioHud) {
-          audioHud.classList.toggle('is-playing', playing);
-        }
-        if (hudPlayBtn) {
-          hudPlayBtn.setAttribute('aria-pressed', String(playing));
-        }
+        if (audioHud) audioHud.classList.toggle('is-playing', playing);
+        if (hudPlayBtn) hudPlayBtn.setAttribute('aria-pressed', String(playing));
         if (heroAudioBtn) {
           heroAudioBtn.classList.toggle('is-playing', playing);
           heroAudioBtn.setAttribute('aria-pressed', String(playing));
         }
-        if (heroAudioLabel) {
-          heroAudioLabel.textContent = playing ? 'Pause Theme' : 'Play Theme';
-        }
-        if (hudStatus && statusText) {
-          hudStatus.textContent = statusText;
-        }
+        if (heroAudioLabel) heroAudioLabel.textContent = playing ? 'Pause Theme' : 'Play Theme';
+        if (hudStatus && statusText) hudStatus.textContent = statusText;
       };
 
-      var playTrack = function () {
-        userPaused = false;
-        if (!ytReady || !ytPlayer) {
-          pendingPlay = true;
-          if (hudStatus) hudStatus.textContent = 'Loading Soundtrack...';
-          return;
-        }
-        pendingPlay = false;
-        try {
-          ytPlayer.unMute();
-          ytPlayer.setVolume(hudVolume ? parseInt(hudVolume.value, 10) : initialVolume);
-          ytPlayer.playVideo();
-        } catch (e) {}
+      bgAudio.addEventListener('play', function () { setPlayingUI(true, 'Now Playing'); });
+      bgAudio.addEventListener('pause', function () { setPlayingUI(false, 'Paused'); });
+      bgAudio.addEventListener('waiting', function () { if (hudStatus) hudStatus.textContent = 'Buffering...'; });
+      bgAudio.addEventListener('error', function () { setPlayingUI(false, 'Audio unavailable'); });
+
+      var userPaused = false;
+
+      var playAudio = function () {
+        bgAudio.muted = false;
+        bgAudio.play().catch(function () {
+          // Browser blocked; wait for first gesture
+          setPlayingUI(false, 'Click anywhere to play');
+        });
       };
 
-      var pauseTrack = function () {
+      var pauseAudio = function () {
         userPaused = true;
-        pendingPlay = false;
-        if (ytReady && ytPlayer) {
-          try {
-            ytPlayer.pauseVideo();
-          } catch (e) {}
-        }
-        setPlayingUI(false, 'Paused');
+        bgAudio.pause();
       };
 
-      var toggleTrack = function () {
-        if (isPlaying) {
-          pauseTrack();
+      var toggleAudio = function () {
+        userPaused = false;
+        if (bgAudio.paused) {
+          playAudio();
         } else {
-          playTrack();
+          pauseAudio();
         }
       };
 
-      if (hudPlayBtn) {
-        hudPlayBtn.addEventListener('click', toggleTrack);
-      }
-      if (heroAudioBtn) {
-        heroAudioBtn.addEventListener('click', toggleTrack);
-      }
+      if (hudPlayBtn) hudPlayBtn.addEventListener('click', function () { userPaused = false; toggleAudio(); });
+      if (heroAudioBtn) heroAudioBtn.addEventListener('click', function () { userPaused = false; toggleAudio(); });
+
       if (hudVolume) {
         hudVolume.addEventListener('input', function () {
           var v = parseInt(hudVolume.value, 10);
-          try {
-            localStorage.setItem('bgm_volume', String(v));
-          } catch (e) {}
-          if (ytReady && ytPlayer) {
-            try {
-              ytPlayer.unMute();
-              ytPlayer.setVolume(v);
-            } catch (e) {}
-          }
-        });
-      }
-      if (hudVideoBtn && audioHud) {
-        hudVideoBtn.addEventListener('click', function () {
-          var open = audioHud.classList.toggle('is-video-open');
-          hudVideoBtn.setAttribute('aria-pressed', String(open));
+          bgAudio.volume = v / 100;
+          bgAudio.muted = false;
+          try { localStorage.setItem('bgm_volume', String(v)); } catch (e) {}
         });
       }
 
-      // Auto-start audio on first user gesture if browser blocked initial autoplay
-      var onFirstGesture = function (e) {
-        if (userPaused || isPlaying) {
-          document.removeEventListener('click', onFirstGesture);
-          document.removeEventListener('keydown', onFirstGesture);
-          return;
-        }
-        if (
-          e && e.target &&
-          (
-            (hudPlayBtn && hudPlayBtn.contains(e.target)) ||
-            (heroAudioBtn && heroAudioBtn.contains(e.target)) ||
-            (hudVideoBtn && hudVideoBtn.contains(e.target)) ||
-            (hudVolume && hudVolume.contains(e.target))
-          )
-        ) {
-          return;
-        }
-        document.removeEventListener('click', onFirstGesture);
-        document.removeEventListener('keydown', onFirstGesture);
-        playTrack();
-      };
-      document.addEventListener('click', onFirstGesture);
-      document.addEventListener('keydown', onFirstGesture);
-
-      window.onYouTubeIframeAPIReady = function () {
-        if (!window.YT || !window.YT.Player) return;
-
-        var vars = {
-          autoplay: 1,
-          controls: 1,
-          loop: 1,
-          playlist: YT_VIDEO_ID,
-          playsinline: 1,
-          rel: 0,
-          modestbranding: 1,
-          enablejsapi: 1
-        };
-        if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
-          vars.origin = window.location.origin;
-        }
-
-        ytPlayer = new window.YT.Player('yt-player', {
-          width: '200',
-          height: '113',
-          videoId: YT_VIDEO_ID,
-          playerVars: vars,
-          events: {
-            onReady: function (event) {
-              ytReady = true;
-              try {
-                var iframe = event.target.getIframe();
-                if (iframe) {
-                  iframe.setAttribute('allow', 'autoplay; encrypted-media');
-                  iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
-                }
-                event.target.setVolume(hudVolume ? parseInt(hudVolume.value, 10) : initialVolume);
-                if (!userPaused) {
-                  event.target.playVideo();
-                }
-              } catch (e) {}
-              if (pendingPlay && !userPaused) {
-                playTrack();
-              }
-            },
-            onStateChange: function (event) {
-              if (!window.YT || !window.YT.PlayerState) return;
-              if (event.data === window.YT.PlayerState.PLAYING) {
-                document.removeEventListener('click', onFirstGesture);
-                document.removeEventListener('keydown', onFirstGesture);
-                setPlayingUI(true, 'Now Playing');
-              } else if (event.data === window.YT.PlayerState.ENDED) {
-                try {
-                  event.target.playVideo();
-                } catch (e) {}
-              } else if (event.data === window.YT.PlayerState.PAUSED) {
-                setPlayingUI(false, 'Paused');
-              } else if (event.data === window.YT.PlayerState.BUFFERING) {
-                if (hudStatus) hudStatus.textContent = 'Buffering...';
-              } else if (event.data === window.YT.PlayerState.CUED) {
-                setPlayingUI(false, 'Click anywhere to play');
-              }
-            },
-            onError: function () {
-              var localHint = window.location.protocol === 'file:' ? 'Host via HTTPS — Open YouTube' : 'Open on YouTube';
-              setPlayingUI(false, localHint);
-            }
-          }
+      // Try immediate autoplay (works when browser allows it, e.g. GitHub Pages after first visit)
+      bgAudio.muted = false;
+      bgAudio.play().catch(function () {
+        // Muted autoplay — unmute on first user interaction
+        bgAudio.muted = true;
+        bgAudio.play().then(function () {
+          setPlayingUI(false, 'Click anywhere to unmute');
+          var onGesture = function (e) {
+            if (userPaused) { document.removeEventListener('click', onGesture); document.removeEventListener('keydown', onGesture); return; }
+            var target = e && e.target;
+            if (hudPlayBtn && target && hudPlayBtn.contains(target)) return;
+            if (heroAudioBtn && target && heroAudioBtn.contains(target)) return;
+            document.removeEventListener('click', onGesture);
+            document.removeEventListener('keydown', onGesture);
+            bgAudio.muted = false;
+          };
+          document.addEventListener('click', onGesture);
+          document.addEventListener('keydown', onGesture);
+        }).catch(function () {
+          // Fully blocked; notify user
+          setPlayingUI(false, 'Click Play to start');
         });
-      };
-
-      var ytScript = document.createElement('script');
-      ytScript.src = 'https://www.youtube.com/iframe_api';
-      ytScript.async = true;
-      ytScript.onerror = function () {
-        setPlayingUI(false, 'Open on YouTube');
-      };
-      document.head.appendChild(ytScript);
+      });
 
       // Live GitHub public repositories sync
       var GITHUB_USER = 'vince0611-ai';
