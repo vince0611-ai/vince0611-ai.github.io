@@ -287,8 +287,8 @@
       top: 18vh;
       right: clamp(12px, 7vw, 116px);
       z-index: 12;
-      width: clamp(132px, 17vw, 258px);
-      aspect-ratio: 0.78;
+      width: clamp(148px, 19vw, 300px);
+      aspect-ratio: 0.8;
       pointer-events: none;
       opacity: 0;
       transform: translate3d(34px, 22px, 0) rotate(4deg) scale(0.88);
@@ -1498,27 +1498,34 @@
 
     <div id="doom-apparition" class="doom-apparition" aria-hidden="true">
       <div class="apparition-aura"></div>
-      <svg class="apparition-mask" viewBox="0 0 180 230" role="presentation">
+      <svg class="apparition-mask" viewBox="0 0 260 325" role="presentation">
         <defs>
+          <linearGradient id="hood-cloth" x1="0" x2="1" y1="0" y2="1">
+            <stop offset="0" stop-color="#071d0c" />
+            <stop offset="0.48" stop-color="#185a27" />
+            <stop offset="1" stop-color="#041108" />
+          </linearGradient>
           <linearGradient id="mask-metal" x1="0" x2="1" y1="0" y2="1">
-            <stop offset="0" stop-color="#9aad9f" />
-            <stop offset="0.32" stop-color="#263b30" />
-            <stop offset="0.66" stop-color="#07120b" />
-            <stop offset="1" stop-color="#5c7564" />
+            <stop offset="0" stop-color="#14201f" />
+            <stop offset="0.25" stop-color="#71817d" />
+            <stop offset="0.56" stop-color="#d2dfda" />
+            <stop offset="0.78" stop-color="#52625f" />
+            <stop offset="1" stop-color="#111c1b" />
           </linearGradient>
-          <linearGradient id="mask-plate" x1="0" x2="0" y1="0" y2="1">
-            <stop offset="0" stop-color="#c1d0c5" />
-            <stop offset="1" stop-color="#14251b" />
-          </linearGradient>
+          <radialGradient id="eye-fire"><stop stop-color="#fffde7"/><stop offset="0.42" stop-color="#fde047"/><stop offset="1" stop-color="#eab308"/></radialGradient>
         </defs>
-        <path d="M90 5 151 34 164 104 137 184 90 222 43 184 16 104 29 34Z" fill="rgba(34,197,94,.14)" stroke="rgba(134,239,172,.5)" stroke-width="2"/>
-        <path d="M90 16 143 42 151 105 129 174 90 207 51 174 29 105 37 42Z" fill="url(#mask-metal)" stroke="#9eb8a6" stroke-width="2"/>
-        <path d="M90 17 103 58 90 86 77 58Z" fill="url(#mask-plate)" stroke="#c6d8cb" stroke-width="1.4"/>
-        <path d="m45 72 36 8-15 31-26-12Zm90 0-36 8 15 31 26-12Z" fill="#020805" stroke="#7caa8a" stroke-width="2"/>
-        <path class="eye" d="m49 79 24 6-11 14-15-7Zm82 0-24 6 11 14 15-7Z"/>
-        <path d="M61 121 90 139 119 121 125 169 90 194 55 169Z" fill="#0a1c10" stroke="#a7c7b0" stroke-width="1.6"/>
-        <path d="M67 145h46M70 158h40M76 171h28" stroke="#779482" stroke-width="2"/>
-        <path class="rune-line" d="M24 47C-3 82 12 143 39 178M156 47c27 35 12 96-15 131M45 24l-12-15M135 24l12-15"/>
+        <path d="M18 315 8 98 56 12Q130-20 204 12l48 86-10 217-40-22-14-68-116 0-14 68Z" fill="url(#hood-cloth)" stroke="#061008" stroke-width="5"/>
+        <path d="M44 284 54 91 91 43q39-27 78 0l37 48 10 193-39-27-15-69H98l-15 69Z" fill="none" stroke="rgba(110,231,149,.28)" stroke-width="5"/>
+        <path d="M130 58 189 84l16 70-14 90-34 56-27 14-27-14-34-56-14-90 16-70Z" fill="url(#mask-metal)" stroke="#070d0e" stroke-width="5"/>
+        <path d="m62 114 55 13 13 41-39 12-31-17Zm136 0-55 13-13 41 39 12 31-17Z" fill="#050809" stroke="#111a1b" stroke-width="4"/>
+        <path class="eye" d="m73 128 35 9-19 17-17-7Zm114 0-35 9 19 17 17-7Z" fill="url(#eye-fire)"/>
+        <path d="M130 81 145 137l-15 45-15-45Z" fill="#65736f" stroke="#142221" stroke-width="3"/>
+        <path d="m55 101 43-33 32 13 32-13 43 33-9 30-43-19-23 24-23-24-43 19Z" fill="#283735" stroke="#07100f" stroke-width="4"/>
+        <path d="M77 188 104 204h52l27-16-7 58-46 37-46-37Z" fill="rgba(219,235,226,.56)" stroke="#111b1a" stroke-width="4"/>
+        <path d="M92 222h76l-8 20H100Z" fill="#07100f" stroke="#bccac4" stroke-width="3"/>
+        <path d="M106 232h48M108 247h44M114 262h32" stroke="#7d9189" stroke-width="3"/>
+        <path d="M72 91h-1m18-12h-1m82 0h-1m18 12h-1M83 105h-1m94 0h-1" stroke="#dce7e1" stroke-width="8" stroke-linecap="round"/>
+        <path class="rune-line" d="M29 71C-4 128 22 228 57 276M231 71c33 57 7 157-28 205M62 32l-19-17M198 32l19-17"/>
       </svg>
     </div>
 
