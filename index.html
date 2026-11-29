@@ -304,25 +304,25 @@
     }
 
     .hero-flash {
-      background: radial-gradient(circle at 94% 69%, rgba(190, 255, 215, 0.55), rgba(34, 197, 94, 0.18) 40%, transparent 70%);
+      background:
+        radial-gradient(ellipse at 78% 68%, rgba(190, 255, 215, 0.34), transparent 34%),
+        radial-gradient(ellipse at 52% 86%, rgba(34, 197, 94, 0.26), transparent 56%),
+        linear-gradient(0deg, rgba(22, 163, 74, 0.18), transparent 44%);
       opacity: 0;
     }
 
-    .hero.is-blasting .hero-flash { animation: hero-flash 0.9s ease-out; }
-    .hero.is-blasting .hero-backdrop { animation: hero-shake 0.5s linear; }
+    .hero.is-burning .hero-flash { animation: fire-flash 1.4s ease-out; }
+    .hero.is-burning .hero-backdrop { animation: fire-heat 1.2s ease-out; }
 
-    @keyframes hero-flash {
+    @keyframes fire-flash {
       0% { opacity: 0; }
-      12% { opacity: 1; }
+      28% { opacity: 1; }
       100% { opacity: 0; }
     }
 
-    @keyframes hero-shake {
-      0%, 100% { margin: 0; }
-      20% { margin: 3px -2px; }
-      40% { margin: -3px 2px; }
-      60% { margin: 2px 3px; }
-      80% { margin: -2px -2px; }
+    @keyframes fire-heat {
+      0%, 100% { filter: saturate(1) brightness(1); }
+      35% { filter: saturate(1.25) brightness(1.12); }
     }
 
     .hero-content {
@@ -1849,16 +1849,14 @@
         });
       }
 
-      // Interactive green energy blast from the hero image's raised hand.
+      // Broad green spectral fire that moves across the entire hero.
       var powerCanvas = document.getElementById('power-canvas');
-      if (powerCanvas && powerCanvas.getContext && hero && backdrop && !reducedMotion) {
+      if (powerCanvas && powerCanvas.getContext && hero && !reducedMotion) {
         (function () {
           var powerCtx = powerCanvas.getContext('2d');
-          var imageWidth = 1600, imageHeight = 900;
-          var hand = { x: 0.94, y: 0.69 };
           var width = 0, height = 0;
-          var phase = 'idle', phaseTime = 0, nextBlast = 1.4;
-          var bolts = [], sparks = [], rings = [], particles = [];
+          var flames = [];
+          var phase = 'idle', phaseTime = 0, nextIgnition = 1.8;
           var lastFrame = performance.now(), running = false;
 
           var resizePower = function () {
@@ -1871,99 +1869,63 @@
             powerCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
           };
 
-          var handPosition = function () {
-            var backdropRect = backdrop.getBoundingClientRect();
-            var scale = Math.max(backdropRect.width / imageWidth, backdropRect.height / imageHeight);
-            var renderedWidth = imageWidth * scale;
-            var renderedHeight = imageHeight * scale;
-            var x = backdropRect.left + (backdropRect.width - renderedWidth) / 2 + hand.x * renderedWidth;
-            var y = backdropRect.top + (backdropRect.height - renderedHeight) / 2 + hand.y * renderedHeight;
+          var random = function (min, max) { return min + Math.random() * (max - min); };
+
+          var heroBounds = function () {
+            var rect = hero.getBoundingClientRect();
             return {
-              x: Math.max(14, Math.min(x, width - 14)),
-              y: Math.max(14, Math.min(y, height - 40))
+              left: Math.max(0, rect.left),
+              right: Math.min(width, rect.right),
+              top: Math.max(0, rect.top),
+              bottom: Math.min(height, rect.bottom),
+              width: rect.width,
+              height: rect.height
             };
           };
 
-          var random = function (min, max) { return min + Math.random() * (max - min); };
-
-          var makeBolt = function (from, to, boltWidth, life) {
-            var points = [{ x: from.x, y: from.y }];
-            var dx = to.x - from.x;
-            var dy = to.y - from.y;
-            var length = Math.sqrt(dx * dx + dy * dy);
-            var steps = Math.max(6, Math.floor(length / 26));
-            var normalX = -dy / length;
-            var normalY = dx / length;
-
-            for (var i = 1; i < steps; i++) {
-              var t = i / steps;
-              var jitter = (1 - t * 0.5) * random(-26, 26);
-              points.push({ x: from.x + dx * t + normalX * jitter, y: from.y + dy * t + normalY * jitter });
-            }
-            points.push({ x: to.x, y: to.y });
-            return { points: points, width: boltWidth, life: life, maxLife: life };
+          var addFlame = function (bounds, intensity) {
+            var spread = random(0.1, 0.96);
+            flames.push({
+              x: bounds.left + bounds.width * spread,
+              y: bounds.top + bounds.height * random(0.48, 0.98),
+              vx: random(-0.22, 0.22) * intensity,
+              vy: -random(0.34, 0.95) * intensity,
+              size: random(10, 28) * intensity,
+              life: random(1.25, 2.8),
+              maxLife: 2.8,
+              sway: random(0, Math.PI * 2),
+              swaySpeed: random(2.2, 5.4)
+            });
           };
 
-          var triggerBlast = function () {
-            var origin = handPosition();
-            phase = 'fire';
+          var igniteSpread = function (intensity) {
+            var bounds = heroBounds();
+            phase = 'burning';
             phaseTime = 0;
-            hero.classList.remove('is-blasting');
+            hero.classList.remove('is-burning');
             void hero.offsetWidth;
-            hero.classList.add('is-blasting');
-            rings.push({ x: origin.x, y: origin.y, radius: 10, alpha: 1 });
-            rings.push({ x: origin.x, y: origin.y, radius: 4, alpha: 0.8 });
-
-            for (var i = 0; i < 70; i++) {
-              var angle = Math.PI + random(-0.75, 0.75);
-              var speed = random(3, 13);
-              sparks.push({ x: origin.x, y: origin.y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, life: random(0.5, 1.2), maxLife: 1.2, radius: random(0.8, 2.6) });
-            }
+            hero.classList.add('is-burning');
+            for (var i = 0; i < Math.floor(58 * intensity); i++) addFlame(bounds, intensity);
           };
 
-          var spawnBolts = function (origin, power) {
-            var targetX = Math.max(width * 0.08, origin.x - width * random(0.55, 0.95));
-            var targetY = origin.y + random(-height * 0.28, height * 0.34);
-            var main = makeBolt(origin, { x: targetX, y: targetY }, random(2.5, 4.5) * power, 0.14);
-            bolts.push(main);
-            for (var i = 0; i < 3; i++) {
-              var branchPoint = main.points[Math.floor(random(2, main.points.length - 2))];
-              bolts.push(makeBolt(branchPoint, { x: branchPoint.x - random(60, 220), y: branchPoint.y + random(-130, 160) }, random(1, 2), 0.1));
-            }
-          };
-
-          var drawBolt = function (bolt) {
-            var alpha = Math.max(0, bolt.life / bolt.maxLife);
-            powerCtx.lineJoin = 'round';
-            powerCtx.lineCap = 'round';
-            powerCtx.beginPath();
-            powerCtx.moveTo(bolt.points[0].x, bolt.points[0].y);
-            for (var i = 1; i < bolt.points.length; i++) powerCtx.lineTo(bolt.points[i].x, bolt.points[i].y);
-            powerCtx.strokeStyle = 'rgba(34, 197, 94, ' + (0.55 * alpha) + ')';
-            powerCtx.lineWidth = bolt.width * 5;
-            powerCtx.shadowColor = '#22c55e';
-            powerCtx.shadowBlur = 28;
-            powerCtx.stroke();
-            powerCtx.strokeStyle = 'rgba(134, 239, 172, ' + (0.9 * alpha) + ')';
-            powerCtx.lineWidth = bolt.width * 2;
-            powerCtx.shadowBlur = 14;
-            powerCtx.stroke();
-            powerCtx.strokeStyle = 'rgba(240, 255, 245, ' + alpha + ')';
-            powerCtx.lineWidth = Math.max(1, bolt.width * 0.7);
-            powerCtx.shadowBlur = 0;
-            powerCtx.stroke();
-          };
-
-          var drawGlow = function (x, y, radius, alpha) {
-            var gradient = powerCtx.createRadialGradient(x, y, 0, x, y, radius);
-            gradient.addColorStop(0, 'rgba(240, 255, 245, ' + alpha + ')');
-            gradient.addColorStop(0.25, 'rgba(110, 231, 160, ' + (alpha * 0.85) + ')');
-            gradient.addColorStop(0.6, 'rgba(34, 197, 94, ' + (alpha * 0.35) + ')');
+          var drawFlame = function (flame) {
+            var progress = Math.max(0, flame.life / flame.maxLife);
+            var size = flame.size * Math.min(1, progress * 1.8);
+            var gradient = powerCtx.createRadialGradient(flame.x, flame.y + size * 0.18, 0, flame.x, flame.y + size * 0.18, size * 1.5);
+            gradient.addColorStop(0, 'rgba(240, 255, 245, ' + (progress * 0.9) + ')');
+            gradient.addColorStop(0.22, 'rgba(134, 239, 172, ' + (progress * 0.9) + ')');
+            gradient.addColorStop(0.52, 'rgba(34, 197, 94, ' + (progress * 0.52) + ')');
             gradient.addColorStop(1, 'rgba(34, 197, 94, 0)');
+            powerCtx.save();
+            powerCtx.translate(flame.x, flame.y);
+            powerCtx.rotate(Math.sin(flame.sway) * 0.22);
+            powerCtx.scale(0.7, 1.45);
+            powerCtx.translate(-flame.x, -flame.y);
             powerCtx.fillStyle = gradient;
             powerCtx.beginPath();
-            powerCtx.arc(x, y, radius, 0, Math.PI * 2);
+            powerCtx.arc(flame.x, flame.y, size * 1.45, 0, Math.PI * 2);
             powerCtx.fill();
+            powerCtx.restore();
           };
 
           var frame = function (now) {
@@ -1972,98 +1934,31 @@
             lastFrame = now;
             phaseTime += delta;
             powerCtx.clearRect(0, 0, width, height);
-            var origin = handPosition();
             powerCtx.globalCompositeOperation = 'lighter';
+            var bounds = heroBounds();
 
             if (phase === 'idle') {
-              nextBlast -= delta;
-              drawGlow(origin.x, origin.y, 26 + Math.sin(now / 300) * 5, 0.28);
-              if (nextBlast <= 0) { phase = 'charge'; phaseTime = 0; }
-            }
-
-            if (phase === 'charge') {
-              var charge = Math.min(1, phaseTime / 1.3);
-              drawGlow(origin.x, origin.y, 22 + charge * 70, 0.35 + charge * 0.6);
-              if (Math.random() < 0.85) {
-                var particleAngle = random(0, Math.PI * 2);
-                var distance = random(90, 190);
-                particles.push({ x: origin.x + Math.cos(particleAngle) * distance, y: origin.y + Math.sin(particleAngle) * distance, life: 0.5 });
+              nextIgnition -= delta;
+              if (Math.random() < 0.28) addFlame(bounds, 0.45);
+              if (nextIgnition <= 0) igniteSpread(0.9);
+            } else if (phase === 'burning') {
+              var intensity = Math.max(0.45, 1 - phaseTime / 2.8);
+              if (Math.random() < 0.82) addFlame(bounds, intensity);
+              if (phaseTime >= 2.8) {
+                phase = 'idle';
+                phaseTime = 0;
+                nextIgnition = random(4.8, 8.5);
               }
-              if (Math.random() < 0.18 + charge * 0.3) {
-                var arcAngle = random(Math.PI * 0.6, Math.PI * 1.4);
-                bolts.push(makeBolt(origin, { x: origin.x + Math.cos(arcAngle) * random(40, 110), y: origin.y + Math.sin(arcAngle) * random(40, 110) }, 1.1, 0.08));
-              }
-              if (phaseTime >= 1.3) triggerBlast();
             }
 
-            if (phase === 'fire') {
-              var fireTime = phaseTime;
-              var power = Math.max(0, 1 - fireTime / 1.0);
-              drawGlow(origin.x, origin.y, 90 + power * 70, 0.6 + power * 0.4);
-              if (fireTime < 0.85) {
-                var beamLength = Math.min(origin.x, width * 0.95) * Math.min(1, fireTime / 0.12);
-                var beamX = origin.x - beamLength;
-                var beamY = origin.y + 8 + Math.sin(now / 90) * 6;
-                var beam = powerCtx.createLinearGradient(origin.x, origin.y, beamX, beamY);
-                beam.addColorStop(0, 'rgba(240, 255, 245, ' + (0.95 * power) + ')');
-                beam.addColorStop(0.35, 'rgba(74, 222, 128, ' + (0.55 * power) + ')');
-                beam.addColorStop(1, 'rgba(34, 197, 94, 0)');
-                powerCtx.fillStyle = beam;
-                powerCtx.beginPath();
-                powerCtx.moveTo(origin.x, origin.y - 7);
-                powerCtx.lineTo(beamX, beamY - 38 * power - 6);
-                powerCtx.lineTo(beamX, beamY + 38 * power + 6);
-                powerCtx.lineTo(origin.x, origin.y + 7);
-                powerCtx.closePath();
-                powerCtx.fill();
-                for (var i = 0; i < 2; i++) spawnBolts(origin, power + 0.3);
-              }
-              if (fireTime >= 1.4) { phase = 'idle'; phaseTime = 0; nextBlast = random(3.2, 5.2); }
-            }
-
-            for (var i = particles.length - 1; i >= 0; i--) {
-              var particle = particles[i];
-              particle.x += (origin.x - particle.x) * 0.16;
-              particle.y += (origin.y - particle.y) * 0.16;
-              particle.life -= delta;
-              if (particle.life <= 0) { particles.splice(i, 1); continue; }
-              powerCtx.fillStyle = 'rgba(134, 239, 172, 0.85)';
-              powerCtx.beginPath();
-              powerCtx.arc(particle.x, particle.y, 1.8, 0, Math.PI * 2);
-              powerCtx.fill();
-            }
-
-            for (var j = bolts.length - 1; j >= 0; j--) {
-              bolts[j].life -= delta;
-              if (bolts[j].life <= 0) { bolts.splice(j, 1); continue; }
-              drawBolt(bolts[j]);
-            }
-            powerCtx.shadowBlur = 0;
-
-            for (var k = rings.length - 1; k >= 0; k--) {
-              var ring = rings[k];
-              ring.radius += 520 * delta;
-              ring.alpha -= delta * 1.5;
-              if (ring.alpha <= 0) { rings.splice(k, 1); continue; }
-              powerCtx.strokeStyle = 'rgba(134, 239, 172, ' + ring.alpha + ')';
-              powerCtx.lineWidth = 3 + ring.alpha * 4;
-              powerCtx.beginPath();
-              powerCtx.arc(ring.x, ring.y, ring.radius, 0, Math.PI * 2);
-              powerCtx.stroke();
-            }
-
-            for (var m = sparks.length - 1; m >= 0; m--) {
-              var spark = sparks[m];
-              spark.x += spark.vx;
-              spark.y += spark.vy;
-              spark.vx *= 0.96;
-              spark.vy = spark.vy * 0.96 + 0.1;
-              spark.life -= delta;
-              if (spark.life <= 0) { sparks.splice(m, 1); continue; }
-              powerCtx.fillStyle = 'rgba(190, 255, 215, ' + (spark.life / spark.maxLife) + ')';
-              powerCtx.beginPath();
-              powerCtx.arc(spark.x, spark.y, spark.radius, 0, Math.PI * 2);
-              powerCtx.fill();
+            for (var i = flames.length - 1; i >= 0; i--) {
+              var flame = flames[i];
+              flame.sway += flame.swaySpeed * delta;
+              flame.x += flame.vx + Math.sin(flame.sway) * 0.45;
+              flame.y += flame.vy * (1 + Math.sin(flame.sway * 0.8) * 0.25);
+              flame.life -= delta;
+              if (flame.life <= 0) { flames.splice(i, 1); continue; }
+              drawFlame(flame);
             }
 
             powerCtx.globalCompositeOperation = 'source-over';
@@ -2083,7 +1978,7 @@
           document.addEventListener('visibilitychange', function () { if (!document.hidden) start(); });
           hero.addEventListener('pointerdown', function (e) {
             if (e.target.closest('a, button')) return;
-            if (phase !== 'fire') { phase = 'charge'; phaseTime = 0.9; }
+            igniteSpread(1.3);
           });
         })();
       }
