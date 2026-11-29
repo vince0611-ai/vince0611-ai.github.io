@@ -286,15 +286,24 @@
       pointer-events: none;
     }
 
-    #fire-canvas {
-      position: fixed;
-      inset: 0;
-      z-index: 20;
-      width: 100vw;
-      height: 100vh;
+    .hero-collage {
+      position: absolute;
+      right: -15vw;
+      bottom: -11vw;
+      z-index: 1;
+      width: min(88vw, 1320px);
+      max-width: none;
       pointer-events: none;
       mix-blend-mode: screen;
-      will-change: contents;
+      opacity: 0.78;
+      filter: saturate(1.08) contrast(1.06) drop-shadow(0 24px 40px rgba(0, 0, 0, 0.55));
+      animation: collage-drift 14s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+
+    @keyframes collage-drift {
+      from { transform: translate3d(0, 0, 0) rotate(-1deg) scale(1); }
+      to { transform: translate3d(-24px, -18px, 0) rotate(1deg) scale(1.035); }
     }
 
     .hero-content {
@@ -1290,6 +1299,13 @@
         mask-image: none;
       }
 
+      .hero-collage {
+        right: -62vw;
+        bottom: -22vw;
+        width: 170vw;
+        opacity: 0.56;
+      }
+
       .hero-scrim {
         background:
           linear-gradient(90deg, rgba(2, 8, 5, 0.8) 0%, rgba(2, 8, 5, 0.5) 60%, rgba(2, 8, 5, 0.25) 100%),
@@ -1380,15 +1396,16 @@
   <main id="top">
     <section class="hero" aria-label="Intro">
       <div class="hero-backdrop" id="hero-backdrop" aria-hidden="true"></div>
+      <img class="hero-collage" src="assets/hero-collage.jpg" alt="" aria-hidden="true" />
       <div class="hero-lattice" aria-hidden="true"></div>
       <div class="hero-scrim" aria-hidden="true"></div>
       <canvas id="embers-canvas" aria-hidden="true"></canvas>
 
       <div class="container">
         <div class="hero-content">
-          <div class="studio-lockup" aria-label="vince0611-ai">
-            <span class="studio-red">VINCE</span>
-            <span class="studio-outline">0611-AI</span>
+          <div class="studio-lockup" aria-label="Software Engineer">
+            <span class="studio-red">Software</span>
+            <span class="studio-outline">Engineer</span>
           </div>
 
           <div class="hero-title-lockup">
@@ -1676,8 +1693,6 @@
     </div>
   </main>
 
-  <canvas id="fire-canvas" aria-hidden="true"></canvas>
-
   <footer class="site-footer">
     <div class="container footer-inner">
       <span>&copy; <span id="year">2026</span> VINCENT (@vince0611-ai)</span>
@@ -1818,148 +1833,6 @@
             animId = requestAnimationFrame(step);
           }
         });
-      }
-
-      // Procedural green fire: varied tongues, glow, and embers instead of a repeated image.
-      var fireCanvas = document.getElementById('fire-canvas');
-      if (fireCanvas && fireCanvas.getContext && hero && !reducedMotion) {
-        (function () {
-          var fireCtx = fireCanvas.getContext('2d');
-          var width = 0, height = 0;
-          var flames = [];
-          var embers = [];
-          var lastFrame = performance.now();
-          var running = false;
-          var boost = 0;
-
-          var resizeFire = function () {
-            var rect = fireCanvas.getBoundingClientRect();
-            var dpr = Math.min(window.devicePixelRatio || 1, 2);
-            width = rect.width;
-            height = rect.height;
-            fireCanvas.width = Math.max(1, Math.floor(width * dpr));
-            fireCanvas.height = Math.max(1, Math.floor(height * dpr));
-            fireCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-            flames = [];
-          };
-
-          var random = function (min, max) { return min + Math.random() * (max - min); };
-
-          var seedFlames = function (bounds) {
-            if (flames.length) return;
-            for (var x = bounds.left - 12; x < bounds.right + 16; x += random(15, 30)) {
-              flames.push({
-                baseX: x,
-                width: random(9, 22),
-                height: random(58, 142),
-                phase: random(0, Math.PI * 2),
-                speed: random(1.7, 4.2),
-                sway: random(3, 13),
-                offset: random(-8, 9)
-              });
-            }
-          };
-
-          var drawTongue = function (x, baseY, flameWidth, flameHeight, lean, alpha, core) {
-            fireCtx.save();
-            fireCtx.translate(x, baseY);
-            fireCtx.rotate(lean);
-            var gradient = fireCtx.createLinearGradient(0, 0, 0, -flameHeight);
-            gradient.addColorStop(0, core ? 'rgba(240, 255, 245, ' + alpha + ')' : 'rgba(34, 197, 94, ' + (alpha * 0.18) + ')');
-            gradient.addColorStop(core ? 0.18 : 0.26, core ? 'rgba(187, 247, 208, ' + (alpha * 0.92) + ')' : 'rgba(74, 222, 128, ' + (alpha * 0.72) + ')');
-            gradient.addColorStop(core ? 0.64 : 0.72, core ? 'rgba(34, 197, 94, ' + (alpha * 0.5) + ')' : 'rgba(22, 163, 74, ' + (alpha * 0.32) + ')');
-            gradient.addColorStop(1, 'rgba(34, 197, 94, 0)');
-            fireCtx.fillStyle = gradient;
-            fireCtx.shadowColor = core ? 'rgba(187, 247, 208, 0.65)' : 'rgba(34, 197, 94, 0.72)';
-            fireCtx.shadowBlur = core ? 9 : 20;
-            fireCtx.beginPath();
-            fireCtx.moveTo(-flameWidth, 0);
-            fireCtx.bezierCurveTo(-flameWidth * 1.08, -flameHeight * 0.26, -flameWidth * 0.34, -flameHeight * 0.7, lean * flameWidth * 2, -flameHeight);
-            fireCtx.bezierCurveTo(flameWidth * 0.72, -flameHeight * 0.66, flameWidth * 1.16, -flameHeight * 0.28, flameWidth, 0);
-            fireCtx.closePath();
-            fireCtx.fill();
-            fireCtx.restore();
-          };
-
-          var drawEmber = function (ember) {
-            fireCtx.fillStyle = 'rgba(187, 247, 208, ' + (ember.life / ember.maxLife) + ')';
-            fireCtx.shadowColor = '#4ade80';
-            fireCtx.shadowBlur = 8;
-            fireCtx.beginPath();
-            fireCtx.arc(ember.x, ember.y, ember.radius, 0, Math.PI * 2);
-            fireCtx.fill();
-          };
-
-          var frame = function (now) {
-            if (document.hidden || !running) { running = false; return; }
-            var delta = Math.min(0.05, (now - lastFrame) / 1000);
-            lastFrame = now;
-            fireCtx.clearRect(0, 0, width, height);
-            var bounds = hero.getBoundingClientRect();
-            var isVisible = bounds.bottom > 0 && bounds.top < height;
-
-            if (isVisible) {
-              seedFlames(bounds);
-              fireCtx.globalCompositeOperation = 'lighter';
-              var intensity = 0.72 + boost * 0.48;
-              var baseY = bounds.bottom + 8;
-
-              for (var i = 0; i < flames.length; i++) {
-                var flame = flames[i];
-                flame.phase += flame.speed * delta;
-                var flicker = 0.72 + Math.sin(flame.phase) * 0.16 + Math.sin(flame.phase * 2.37) * 0.12;
-                var lean = Math.sin(flame.phase * 0.78) * 0.18;
-                var x = flame.baseX + Math.sin(flame.phase * 0.62) * flame.sway;
-                var flameHeight = flame.height * flicker * intensity;
-                drawTongue(x, baseY + flame.offset, flame.width * intensity, flameHeight, lean, 0.78, false);
-                drawTongue(x + Math.sin(flame.phase * 1.4) * 2, baseY + flame.offset, flame.width * 0.42 * intensity, flameHeight * 0.62, lean * 0.7, 0.9, true);
-
-                if (Math.random() < 0.045 * intensity && embers.length < 170) {
-                  embers.push({
-                    x: x + random(-flame.width, flame.width),
-                    y: baseY - random(8, flameHeight * 0.55),
-                    vx: random(-0.24, 0.24),
-                    vy: random(-0.35, -1.05),
-                    radius: random(0.7, 1.8),
-                    life: random(0.8, 1.9),
-                    maxLife: 1.9
-                  });
-                }
-              }
-            } else {
-              flames = [];
-            }
-
-            for (var j = embers.length - 1; j >= 0; j--) {
-              var ember = embers[j];
-              ember.x += ember.vx + Math.sin(now / 220 + j) * 0.12;
-              ember.y += ember.vy;
-              ember.life -= delta;
-              if (ember.life <= 0) { embers.splice(j, 1); continue; }
-              drawEmber(ember);
-            }
-
-            fireCtx.shadowBlur = 0;
-            fireCtx.globalCompositeOperation = 'source-over';
-            boost = Math.max(0, boost - delta * 0.75);
-            requestAnimationFrame(frame);
-          };
-
-          var start = function () {
-            if (running) return;
-            running = true;
-            lastFrame = performance.now();
-            requestAnimationFrame(frame);
-          };
-
-          resizeFire();
-          start();
-          window.addEventListener('resize', resizeFire);
-          document.addEventListener('visibilitychange', function () { if (!document.hidden) start(); });
-          hero.addEventListener('pointerdown', function (e) {
-            if (!e.target.closest('a, button')) boost = 1;
-          });
-        })();
       }
 
       // HTML5 Background Soundtrack — theme.webm
