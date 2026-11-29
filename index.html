@@ -286,43 +286,26 @@
       pointer-events: none;
     }
 
-    .hero-flash {
-      position: absolute;
-      inset: 0;
-      z-index: 3;
-      pointer-events: none;
-    }
-
-    #power-canvas {
+    #green-fire {
       position: fixed;
-      inset: 0;
       z-index: 20;
+      left: 0;
       width: 100vw;
-      height: 100vh;
+      height: clamp(190px, 31vh, 350px);
       pointer-events: none;
+      background: url("assets/green-fire.gif") repeat-x center bottom / auto 100%;
       mix-blend-mode: screen;
-    }
-
-    .hero-flash {
-      background:
-        radial-gradient(ellipse at 78% 68%, rgba(190, 255, 215, 0.34), transparent 34%),
-        radial-gradient(ellipse at 52% 86%, rgba(34, 197, 94, 0.26), transparent 56%),
-        linear-gradient(0deg, rgba(22, 163, 74, 0.18), transparent 44%);
       opacity: 0;
+      transition: opacity 0.35s ease, filter 0.35s ease;
+      will-change: top, opacity, filter;
     }
 
-    .hero.is-burning .hero-flash { animation: fire-flash 1.4s ease-out; }
-    .hero.is-burning .hero-backdrop { animation: fire-heat 1.2s ease-out; }
+    #green-fire.is-visible { opacity: 0.88; }
+    #green-fire.is-surging { animation: fire-surge 1s ease-out; }
 
-    @keyframes fire-flash {
-      0% { opacity: 0; }
-      28% { opacity: 1; }
-      100% { opacity: 0; }
-    }
-
-    @keyframes fire-heat {
-      0%, 100% { filter: saturate(1) brightness(1); }
-      35% { filter: saturate(1.25) brightness(1.12); }
+    @keyframes fire-surge {
+      0%, 100% { filter: brightness(1) saturate(1); }
+      35% { filter: brightness(1.45) saturate(1.45) drop-shadow(0 0 24px rgba(74, 222, 128, 0.82)); }
     }
 
     .hero-content {
@@ -1411,7 +1394,6 @@
       <div class="hero-lattice" aria-hidden="true"></div>
       <div class="hero-scrim" aria-hidden="true"></div>
       <canvas id="embers-canvas" aria-hidden="true"></canvas>
-      <div class="hero-flash" aria-hidden="true"></div>
 
       <div class="container">
         <div class="hero-content">
@@ -1705,7 +1687,7 @@
     </div>
   </main>
 
-  <canvas id="power-canvas" aria-hidden="true"></canvas>
+  <div id="green-fire" aria-hidden="true"></div>
 
   <footer class="site-footer">
     <div class="container footer-inner">
@@ -1849,138 +1831,31 @@
         });
       }
 
-      // Broad green spectral fire that moves across the entire hero.
-      var powerCanvas = document.getElementById('power-canvas');
-      if (powerCanvas && powerCanvas.getContext && hero && !reducedMotion) {
-        (function () {
-          var powerCtx = powerCanvas.getContext('2d');
-          var width = 0, height = 0;
-          var flames = [];
-          var phase = 'idle', phaseTime = 0, nextIgnition = 1.8;
-          var lastFrame = performance.now(), running = false;
+      // Keep the supplied green-flame animation aligned with the hero's lower edge.
+      var greenFire = document.getElementById('green-fire');
+      if (greenFire && hero && !reducedMotion) {
+        var placeGreenFire = function () {
+          var heroRect = hero.getBoundingClientRect();
+          var fireHeight = greenFire.getBoundingClientRect().height;
+          var isVisible = heroRect.bottom > 0 && heroRect.top < window.innerHeight;
+          greenFire.classList.toggle('is-visible', isVisible);
+          if (isVisible) {
+            greenFire.style.top = (heroRect.bottom - fireHeight * 0.76) + 'px';
+          }
+        };
 
-          var resizePower = function () {
-            var rect = powerCanvas.getBoundingClientRect();
-            var dpr = Math.min(window.devicePixelRatio || 1, 2);
-            width = rect.width;
-            height = rect.height;
-            powerCanvas.width = Math.max(1, Math.floor(width * dpr));
-            powerCanvas.height = Math.max(1, Math.floor(height * dpr));
-            powerCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-          };
+        var surgeGreenFire = function () {
+          greenFire.classList.remove('is-surging');
+          void greenFire.offsetWidth;
+          greenFire.classList.add('is-surging');
+        };
 
-          var random = function (min, max) { return min + Math.random() * (max - min); };
-
-          var heroBounds = function () {
-            var rect = hero.getBoundingClientRect();
-            return {
-              left: Math.max(0, rect.left),
-              right: Math.min(width, rect.right),
-              top: Math.max(0, rect.top),
-              bottom: Math.min(height, rect.bottom),
-              width: rect.width,
-              height: rect.height
-            };
-          };
-
-          var addFlame = function (bounds, intensity) {
-            var spread = random(0.1, 0.96);
-            flames.push({
-              x: bounds.left + bounds.width * spread,
-              y: bounds.top + bounds.height * random(0.48, 0.98),
-              vx: random(-0.22, 0.22) * intensity,
-              vy: -random(0.34, 0.95) * intensity,
-              size: random(10, 28) * intensity,
-              life: random(1.25, 2.8),
-              maxLife: 2.8,
-              sway: random(0, Math.PI * 2),
-              swaySpeed: random(2.2, 5.4)
-            });
-          };
-
-          var igniteSpread = function (intensity) {
-            var bounds = heroBounds();
-            phase = 'burning';
-            phaseTime = 0;
-            hero.classList.remove('is-burning');
-            void hero.offsetWidth;
-            hero.classList.add('is-burning');
-            for (var i = 0; i < Math.floor(58 * intensity); i++) addFlame(bounds, intensity);
-          };
-
-          var drawFlame = function (flame) {
-            var progress = Math.max(0, flame.life / flame.maxLife);
-            var size = flame.size * Math.min(1, progress * 1.8);
-            var gradient = powerCtx.createRadialGradient(flame.x, flame.y + size * 0.18, 0, flame.x, flame.y + size * 0.18, size * 1.5);
-            gradient.addColorStop(0, 'rgba(240, 255, 245, ' + (progress * 0.9) + ')');
-            gradient.addColorStop(0.22, 'rgba(134, 239, 172, ' + (progress * 0.9) + ')');
-            gradient.addColorStop(0.52, 'rgba(34, 197, 94, ' + (progress * 0.52) + ')');
-            gradient.addColorStop(1, 'rgba(34, 197, 94, 0)');
-            powerCtx.save();
-            powerCtx.translate(flame.x, flame.y);
-            powerCtx.rotate(Math.sin(flame.sway) * 0.22);
-            powerCtx.scale(0.7, 1.45);
-            powerCtx.translate(-flame.x, -flame.y);
-            powerCtx.fillStyle = gradient;
-            powerCtx.beginPath();
-            powerCtx.arc(flame.x, flame.y, size * 1.45, 0, Math.PI * 2);
-            powerCtx.fill();
-            powerCtx.restore();
-          };
-
-          var frame = function (now) {
-            if (document.hidden || !running) { running = false; return; }
-            var delta = Math.min(0.05, (now - lastFrame) / 1000);
-            lastFrame = now;
-            phaseTime += delta;
-            powerCtx.clearRect(0, 0, width, height);
-            powerCtx.globalCompositeOperation = 'lighter';
-            var bounds = heroBounds();
-
-            if (phase === 'idle') {
-              nextIgnition -= delta;
-              if (Math.random() < 0.28) addFlame(bounds, 0.45);
-              if (nextIgnition <= 0) igniteSpread(0.9);
-            } else if (phase === 'burning') {
-              var intensity = Math.max(0.45, 1 - phaseTime / 2.8);
-              if (Math.random() < 0.82) addFlame(bounds, intensity);
-              if (phaseTime >= 2.8) {
-                phase = 'idle';
-                phaseTime = 0;
-                nextIgnition = random(4.8, 8.5);
-              }
-            }
-
-            for (var i = flames.length - 1; i >= 0; i--) {
-              var flame = flames[i];
-              flame.sway += flame.swaySpeed * delta;
-              flame.x += flame.vx + Math.sin(flame.sway) * 0.45;
-              flame.y += flame.vy * (1 + Math.sin(flame.sway * 0.8) * 0.25);
-              flame.life -= delta;
-              if (flame.life <= 0) { flames.splice(i, 1); continue; }
-              drawFlame(flame);
-            }
-
-            powerCtx.globalCompositeOperation = 'source-over';
-            requestAnimationFrame(frame);
-          };
-
-          var start = function () {
-            if (running) return;
-            running = true;
-            lastFrame = performance.now();
-            requestAnimationFrame(frame);
-          };
-
-          resizePower();
-          start();
-          window.addEventListener('resize', resizePower);
-          document.addEventListener('visibilitychange', function () { if (!document.hidden) start(); });
-          hero.addEventListener('pointerdown', function (e) {
-            if (e.target.closest('a, button')) return;
-            igniteSpread(1.3);
-          });
-        })();
+        placeGreenFire();
+        window.addEventListener('scroll', placeGreenFire, { passive: true });
+        window.addEventListener('resize', placeGreenFire);
+        hero.addEventListener('pointerdown', function (e) {
+          if (!e.target.closest('a, button')) surgeGreenFire();
+        });
       }
 
       // HTML5 Background Soundtrack — theme.webm
